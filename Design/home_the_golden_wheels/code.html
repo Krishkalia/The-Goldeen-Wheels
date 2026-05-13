@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Golden Wheels - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#e4beba",
+                      "on-tertiary-fixed-variant": "#004d65",
+                      "surface-bright": "#fff8f7",
+                      "tertiary-fixed": "#bee9ff",
+                      "on-primary-container": "#fff2f0",
+                      "surface-variant": "#f9dcd9",
+                      "inverse-on-surface": "#ffedeb",
+                      "surface-container-low": "#fff0ef",
+                      "surface": "#fff8f7",
+                      "secondary-container": "#cfe2f9",
+                      "on-tertiary-container": "#e9f7ff",
+                      "surface-container-high": "#ffe2de",
+                      "primary-container": "#d32f2f",
+                      "secondary-fixed-dim": "#b5c8df",
+                      "surface-container": "#ffe9e7",
+                      "on-surface-variant": "#5b403d",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#271816",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#001f2a",
+                      "tertiary": "#005f7b",
+                      "on-surface": "#271816",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#f9dcd9",
+                      "tertiary-fixed-dim": "#7bd1f8",
+                      "primary-fixed-dim": "#ffb3ac",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "outline": "#8f6f6c",
+                      "primary": "#af101a",
+                      "surface-dim": "#f1d3d0",
+                      "on-primary-fixed-variant": "#930010",
+                      "on-secondary-fixed": "#091d2e",
+                      "secondary": "#4e6073",
+                      "inverse-primary": "#ffb3ac",
+                      "primary-fixed": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#36485b",
+                      "secondary-fixed": "#d1e4fb",
+                      "on-secondary-container": "#526478",
+                      "tertiary-container": "#00799c",
+                      "background": "#fff8f7",
+                      "on-primary-fixed": "#410003",
+                      "surface-tint": "#ba1a20",
+                      "inverse-surface": "#3e2c2a",
+                      "brand-red": "#D32F2F",
+                      "brand-slate": "#2C3E50",
+                      "brand-teal": "#00BCD4",
+                      "brand-orange": "#FFA500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "stack-md": "16px",
+                      "section-padding": "80px",
+                      "stack-sm": "8px",
+                      "container-max": "1280px",
+                      "stack-lg": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Montserrat"
+                      ],
+                      "headline-sm": [
+                              "Montserrat"
+                      ],
+                      "headline-xl": [
+                              "Montserrat"
+                      ],
+                      "headline-md": [
+                              "Montserrat"
+                      ],
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Montserrat"
+                      ],
+                      "headline-xl-mobile": [
+                              "Montserrat"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.25",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.25",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined[style*="font-variation-settings: 'FILL' 1"] {
+          font-variation-settings:
+          'FILL' 1,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+      </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex flex-col w-full bg-surface shadow-sm border-b border-outline-variant sticky top-0 z-50">
+<!-- Top Contact Bar (from Style Guidance) -->
+<div class="bg-brand-red w-full py-2 px-margin-mobile md:px-section-padding">
+<div class="max-w-container-max mx-auto flex justify-between items-center text-white font-label-bold text-label-bold">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span class="hidden md:inline">MAIDANI-E-CHOGAL HANDWARA</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>+91 7006108083</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Nav -->
+<div class="max-w-container-max mx-auto w-full px-margin-mobile md:px-section-padding py-4 flex justify-between items-center">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">
+                The Golden Wheels
+            </div>
+<nav class="hidden md:flex gap-6">
+<!-- Active Item: Home -->
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-tertiary border-b-2 border-tertiary pb-1 hover:scale-105 transition-transform duration-200" href="#">Home</a>
+<!-- Inactive Items -->
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">Tractors</a>
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">Genuine Spare Parts</a>
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">Implements</a>
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">About Us</a>
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">Events</a>
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">Gallery</a>
+<a class="font-headline-sm text-headline-sm font-label-bold text-label-bold text-secondary hover:text-tertiary transition-colors hover:scale-105 transition-transform duration-200" href="#">Contact us</a>
+</nav>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined cursor-pointer hover:text-tertiary transition-colors">person</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-tertiary transition-colors">favorite</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-tertiary transition-colors">shopping_cart</span>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative w-full h-[600px] md:h-[700px] flex items-center bg-brand-slate overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 opacity-40">
+<img alt="Scenic agricultural field" class="w-full h-full object-cover" data-alt="A sweeping, cinematic view of a lush, golden agricultural field under a clear blue sky, evoking a sense of high-end industrial farming. The scene is bathed in bright, crisp daylight, highlighting the texture of the crops. The mood is robust and professional, reflecting the reliable, corporate aesthetic of modern agricultural machinery. The composition is expansive, with a deep depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXxCleF_F4ZMGHzr0-ZL9LjtU_JdeXpq6YE_tQG1RztZK5_JLh_yNTxRJv8xppxBDswmW06jLw42CL4uMcioxc_Ep0VmK1yFvyRdMjkSR-VI_R8ppYt1iUJ_iPvzKyf0sZ1_AkIJIZoGvO0H49z8pwkSI_ZSvbnG84GvseZE5setqKG8CmYCLYc-w8KSQwwt3ofYna7Ceuwe3wKC248wzK25bksxZPPO-AR7AGyEYrfryczOVvjFg9V1tQfKmpbuwBCHp7KSMF1HGY"/>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto w-full px-margin-mobile md:px-section-padding grid md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 flex flex-col gap-stack-lg">
+<h1 class="font-headline-xl text-headline-xl font-bold text-white drop-shadow-md">
+                        Welcome to The Golden Wheels
+                    </h1>
+<p class="font-headline-md text-headline-md font-semibold text-brand-orange drop-shadow-sm">
+                        For the last 15 years (since 2010)
+                    </p>
+<p class="font-body-lg text-body-lg text-white max-w-xl opacity-90">
+                        We have been proudly serving the farming community across North Kashmir, providing premium Escorts Kubota machinery, genuine spare parts, and unmatched professional service to ensure your agricultural success.
+                    </p>
+<div>
+<button class="bg-brand-teal text-white font-label-bold text-label-bold px-8 py-4 rounded hover:-translate-y-[2px] hover:shadow-lg transition-all duration-200">
+                            Explore Now
+                        </button>
+</div>
+</div>
+<!-- Hero Carousel Placeholder -->
+<div class="md:col-span-5 hidden md:block">
+<div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20 shadow-[0px_4px_16px_rgba(0,0,0,0.2)]">
+<img alt="Modern Tractor" class="w-full h-[300px] object-cover rounded-lg" data-alt="A high-quality, professional showroom-style photograph of a pristine, powerful red and blue Escorts Kubota tractor. The machinery is presented against a clean, bright background, emphasizing its mechanical integrity and rugged durability. The lighting is sharp and industrial, highlighting the metal textures and solid construction. The mood is authoritative and reliable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMoJ0-Y6TIxso7tZBPEe_oAnkz6x8r5EP6oHiwIkR6dEXlYdV5O8bgCeaz2uQEmbWWLksrYW0L4AEM9KQlVOs9KBlzw0n-r0bxJCATw0A6ZWQIn40oovVwxGemQOelGqL0s5tJo2mHzvZpC003UfDx4NcT9jFl27lM97MZ-c6b_Q_wBc-vBkIRll5I1BRmBGII1a7VU067sYXLOeg6PdTTOyxMpr7AVSYgTobCzjWwGgHr0ZUMnq5Rbm6acEjmE5fdiJRZlCmh3fAq"/>
+<div class="flex justify-center gap-2 mt-4">
+<div class="w-2 h-2 rounded-full bg-brand-teal"></div>
+<div class="w-2 h-2 rounded-full bg-white/50"></div>
+<div class="w-2 h-2 rounded-full bg-white/50"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Banner -->
+<section class="bg-brand-slate py-6 border-y border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-section-padding flex flex-col md:flex-row justify-center items-center gap-8">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-white">MAIDANI-E-CHOGAL HANDWARA</span>
+</div>
+<div class="hidden md:block w-px h-8 bg-white/20"></div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-white">+91 7006108083</span>
+</div>
+</div>
+</section>
+<!-- Category Showcase (Bento Grid) -->
+<section class="py-section-padding bg-surface-bright">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-section-padding">
+<div class="mb-stack-lg text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-2">Genuine Spare Parts &amp; Tractors</h2>
+<p class="font-body-lg text-body-lg text-secondary">Premium equipment and components for professional agriculture.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Tractor Card 1 -->
+<div class="md:col-span-4 bg-white border border-gray-200 rounded-lg overflow-hidden shadow-[0px_2px_8px_rgba(44,62,80,0.08)] hover:scale-[1.02] hover:shadow-[0px_8px_24px_rgba(44,62,80,0.12)] transition-all duration-300 flex flex-col">
+<div class="h-48 bg-gray-100 flex items-center justify-center p-4 relative">
+<span class="absolute top-4 left-4 bg-brand-slate text-white text-xs font-bold px-2 py-1 rounded">Powertrac</span>
+<img alt="Powertrac Tractor" class="max-h-full object-contain" data-alt="A clean, studio-style shot of a robust Powertrac tractor. The heavy machinery is centered against a stark, light gray background to emphasize its rugged, industrial build. The lighting is crisp and even, reflecting off the solid metal chassis. The overall aesthetic is professional, corporate, and focused on mechanical strength." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhVPm-XFlod1EFzcSVmdP88bGpRFYT9ts8XO1E8yS-3jSdy6W23PphEishCF4PT5Nb48BCeKYMdctnPKDs7hKkxrdQQWFKv6UiwjqF3j7snJawB_fZTV7-FruCZKAQ5hmrNfgu59YdeQewaNmS-nIbXuD5j58Z_daY03w8zOimzzrYyMdBiwqXEzyXyYnXs0_400zysCb81XvzmnSO3mipu1xG52MBEebCyVYsWRnjiLxlEZ_DyY1WxGwkdYbyZ3U6VOlGZOY04p3s"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-sm text-headline-sm font-bold text-brand-slate mb-2">Powertrac Series</h3>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow">Engineered for maximum power and durability in tough terrains.</p>
+<button class="w-full bg-brand-red text-white font-label-bold text-label-bold py-3 rounded hover:bg-red-800 transition-colors">View Details</button>
+</div>
+</div>
+<!-- Tractor Card 2 -->
+<div class="md:col-span-4 bg-white border border-gray-200 rounded-lg overflow-hidden shadow-[0px_2px_8px_rgba(44,62,80,0.08)] hover:scale-[1.02] hover:shadow-[0px_8px_24px_rgba(44,62,80,0.12)] transition-all duration-300 flex flex-col">
+<div class="h-48 bg-gray-100 flex items-center justify-center p-4 relative">
+<span class="absolute top-4 left-4 bg-brand-slate text-white text-xs font-bold px-2 py-1 rounded">Digitrac</span>
+<img alt="Digitrac Tractor" class="max-h-full object-contain" data-alt="A clean, studio-style shot of a modern Digitrac tractor. The heavy machinery is centered against a stark, light gray background to emphasize its sleek yet industrial build. The lighting is crisp and even, reflecting off the refined metal chassis. The overall aesthetic is professional, corporate, and focused on technological advancement in agriculture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCCXM63X3qiY0YEreN4jzJgaPOZiI4PDcrS7cZ0skr9oR17qT-NmbNcVQqw5SHeJAPh4MPfQ_N6fron6pti0EbtO8S9klFRRqTXU7aRIQtt68h1TlBbZOmlkyIzAI0p3XxcP-0bn59hm2Qby4dv2mOGXkwSQvuVPlxJknU1r78E0VU5jXCttheyb47GcUEdi8gGtfbIGh3rgrss8Lo-yvxkXbxyNkKPNO11hiaF38CbM0885k8yZwSCbZkZB5p_u5FFMhOD44qk0Nb"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-headline-sm text-headline-sm font-bold text-brand-slate mb-2">Digitrac Advanced</h3>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow">Smart farming solutions with precision engineering.</p>
+<button class="w-full bg-brand-red text-white font-label-bold text-label-bold py-3 rounded hover:bg-red-800 transition-colors">View Details</button>
+</div>
+</div>
+<!-- Spare Parts Bento Block -->
+<div class="md:col-span-4 bg-white border border-gray-200 rounded-lg shadow-[0px_2px_8px_rgba(44,62,80,0.08)] p-6 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm font-bold text-brand-slate">Spare Parts</h3>
+<span class="bg-brand-red text-white text-xs font-bold px-2 py-1 rounded">28% Off</span>
+</div>
+<div class="grid grid-cols-2 gap-4 flex-grow">
+<div class="border border-gray-200 rounded p-4 flex flex-col items-center justify-center hover:border-brand-teal transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-[32px] text-secondary group-hover:text-brand-teal mb-2">settings</span>
+<span class="font-label-bold text-label-bold text-center">Engine Parts</span>
+</div>
+<div class="border border-gray-200 rounded p-4 flex flex-col items-center justify-center hover:border-brand-teal transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-[32px] text-secondary group-hover:text-brand-teal mb-2">build</span>
+<span class="font-label-bold text-label-bold text-center">Tools</span>
+</div>
+<div class="border border-gray-200 rounded p-4 flex flex-col items-center justify-center hover:border-brand-teal transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-[32px] text-secondary group-hover:text-brand-teal mb-2">oil_barrel</span>
+<span class="font-label-bold text-label-bold text-center">Lubricants</span>
+</div>
+<div class="border border-gray-200 rounded p-4 flex flex-col items-center justify-center hover:border-brand-teal transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-[32px] text-secondary group-hover:text-brand-teal mb-2">battery_charging_full</span>
+<span class="font-label-bold text-label-bold text-center">Electrical</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Preview Section -->
+<section class="py-section-padding bg-surface border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-section-padding">
+<div class="grid md:grid-cols-2 gap-section-padding items-center">
+<div class="relative">
+<div class="absolute inset-0 bg-brand-teal/10 rounded-lg transform -translate-x-4 translate-y-4"></div>
+<img alt="About Us Tractor" class="relative z-10 w-full h-auto rounded-lg shadow-md border border-gray-200" data-alt="A high-contrast, professional photograph showing a fleet of robust agricultural tractors lined up outside a modern, industrial dealership. The lighting is bright and sunny, casting sharp, structural shadows that emphasize the solid mechanical forms of the equipment. The aesthetic is clean, corporate, and deeply trustworthy, reflecting a premium dealership environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbQza3zU40u4CS87nnxpwzWtKYjU_YSngVnDml7fu03PLid1lEHlxQT1smpUFMcAJGleGvIj0wkYBMDlFAJYqtl-Fdx7pKq0Pq1DBJhHsn6neXggGG4YvCVdo5AGSYdkYpgOyKSBvVTgV3T73RNU4v592oAn1TEr1GYGGmfMkYmsgxk7BJsSplWi_f0rWs7OAHVYInzw7EHw-pD0bjKZT83ewqXhG9DFwMfROq3weML60TuX_--bRIv2_gm2f3hKkQmawY6-58cAz5"/>
+</div>
+<div class="flex flex-col gap-stack-md">
+<h2 class="font-headline-lg text-headline-lg font-bold text-brand-slate">Authorized Dealer Escorts Kubota</h2>
+<div class="w-16 h-1 bg-brand-teal mb-2"></div>
+<p class="font-body-lg text-body-lg text-secondary">
+                            At The Golden Wheels, we don't just sell machinery; we deliver mechanical integrity and uptime to the hardworking farmers of North Kashmir. With over 15 years of dedicated service, our facility stands as a testament to industrial precision and reliability.
+                        </p>
+<p class="font-body-lg text-body-lg text-secondary">
+                            Our showroom offers a comprehensive range of genuine spare parts and expert servicing, ensuring that your equipment remains as resilient as the land you cultivate.
+                        </p>
+<div class="mt-4">
+<button class="border border-brand-slate text-brand-slate font-label-bold text-label-bold px-6 py-3 rounded hover:bg-brand-slate hover:text-white transition-colors">
+                                Read Our Story
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-secondary dark:bg-on-secondary-fixed-variant text-on-secondary dark:text-secondary-fixed font-body-md text-body-md font-headline-sm text-headline-sm full-width bottom flat no shadows opacity-80 hover:opacity-100 mt-auto">
+<div class="w-full px-margin-mobile md:px-section-padding py-stack-lg flex flex-col md:flex-row justify-between max-w-container-max mx-auto gap-8">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md font-bold text-on-secondary">
+                    The Golden Wheels
+                </div>
+<p class="text-sm opacity-90 max-w-xs">
+                    © 2024 The Golden Wheels. Authorized Dealer Escorts Kubota.
+                </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-bold mb-2">Links</span>
+<a class="text-secondary-fixed dark:text-secondary-fixed-dim hover:text-white transition-all" href="#">Company Info</a>
+<a class="text-secondary-fixed dark:text-secondary-fixed-dim hover:text-white transition-all" href="#">Quick Links</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-bold mb-2">Support</span>
+<a class="text-secondary-fixed dark:text-secondary-fixed-dim hover:text-white transition-all" href="#">Contact Details</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-bold mb-2">Updates</span>
+<a class="text-secondary-fixed dark:text-secondary-fixed-dim hover:text-white transition-all" href="#">Newsletter</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-bold mb-2">Connect</span>
+<a class="text-secondary-fixed dark:text-secondary-fixed-dim hover:text-white transition-all" href="#">Social</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

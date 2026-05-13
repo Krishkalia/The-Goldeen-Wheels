@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us - The Golden Wheels</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#e4beba",
+                      "on-tertiary-fixed-variant": "#004d65",
+                      "surface-bright": "#fff8f7",
+                      "tertiary-fixed": "#bee9ff",
+                      "on-primary-container": "#fff2f0",
+                      "surface-variant": "#f9dcd9",
+                      "inverse-on-surface": "#ffedeb",
+                      "surface-container-low": "#fff0ef",
+                      "surface": "#fff8f7",
+                      "secondary-container": "#cfe2f9",
+                      "on-tertiary-container": "#e9f7ff",
+                      "surface-container-high": "#ffe2de",
+                      "primary-container": "#d32f2f",
+                      "secondary-fixed-dim": "#b5c8df",
+                      "surface-container": "#ffe9e7",
+                      "on-surface-variant": "#5b403d",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#271816",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#001f2a",
+                      "tertiary": "#005f7b",
+                      "on-surface": "#271816",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#f9dcd9",
+                      "tertiary-fixed-dim": "#7bd1f8",
+                      "primary-fixed-dim": "#ffb3ac",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "outline": "#8f6f6c",
+                      "primary": "#af101a",
+                      "surface-dim": "#f1d3d0",
+                      "on-primary-fixed-variant": "#930010",
+                      "on-secondary-fixed": "#091d2e",
+                      "secondary": "#4e6073",
+                      "inverse-primary": "#ffb3ac",
+                      "primary-fixed": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#36485b",
+                      "secondary-fixed": "#d1e4fb",
+                      "on-secondary-container": "#526478",
+                      "tertiary-container": "#00799c",
+                      "background": "#fff8f7",
+                      "on-primary-fixed": "#410003",
+                      "surface-tint": "#ba1a20",
+                      "inverse-surface": "#3e2c2a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "stack-md": "16px",
+                      "section-padding": "80px",
+                      "stack-sm": "8px",
+                      "container-max": "1280px",
+                      "stack-lg": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Montserrat"
+                      ],
+                      "headline-sm": [
+                              "Montserrat"
+                      ],
+                      "headline-xl": [
+                              "Montserrat"
+                      ],
+                      "headline-md": [
+                              "Montserrat"
+                      ],
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Montserrat"
+                      ],
+                      "headline-xl-mobile": [
+                              "Montserrat"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.25",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-bold": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.25",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-lg">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 z-50 flex flex-col w-full">
+<!-- Dual Layer: Top Bar (Emergency/Service) -->
+<div class="bg-primary-container text-on-primary-container py-1 px-margin-mobile md:px-gutter flex justify-between items-center text-label-bold font-label-bold w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">phone_in_talk</span>
+<span>Emergency Service: 1-800-KUBOTA</span>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<a class="hover:underline flex items-center gap-1" href="#"><span class="material-symbols-outlined text-sm">location_on</span> Find a Dealer</a>
+</div>
+</div>
+<!-- Main Nav -->
+<div class="w-full px-margin-mobile md:px-gutter py-3 flex justify-between items-center max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-headline-lg text-headline-lg text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined filled text-3xl">agriculture</span>
+                The Golden Wheels
+            </a>
+<!-- Nav Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Home</a>
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Tractors</a>
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Genuine Spare Parts</a>
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Implements</a>
+<a class="text-tertiary border-b-2 border-tertiary pb-1 font-label-bold text-label-bold hover:scale-105 duration-200" href="#">About Us</a>
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Events</a>
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Gallery</a>
+<a class="text-secondary hover:text-tertiary transition-colors font-label-bold text-label-bold hover:scale-105 duration-200" href="#">Contact us</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-primary hover:text-tertiary transition-colors scale-95 active:duration-75">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="text-primary hover:text-tertiary transition-colors scale-95 active:duration-75">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="text-primary hover:text-tertiary transition-colors scale-95 active:duration-75">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col">
+<!-- Hero Section -->
+<section class="relative w-full h-[400px] md:h-[500px] flex items-center justify-center bg-secondary overflow-hidden">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Agricultural field hero background" class="w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="A sweeping, wide-angle photograph of a vast, golden agricultural wheat field under a clear, bright blue sky. In the mid-ground, a heavy-duty, industrial orange tractor sits idle, representing rugged reliability. The scene is bathed in natural, warm sunlight, casting long, distinct shadows across the meticulously ploughed soil. The overall aesthetic is professional, clean, and highly structured, emphasizing themes of agricultural precision and corporate strength suitable for a heavy machinery dealership hero banner." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg-Pu7hsQhCH1A8oLBe0tnU553zTR7cG8LCr_m4xk0PsP1Zpxv-qTHoVJGqVPCJa1xTCs920es27CkBVpg4pMi0TlHpS3cgraTn2tuvoI8L3VhNIPccMc4WecQscaxj8Bv8Es7chbM5yZ_xwbhJ-IiUWCoXXSvX1Tcc6Pq_W6h3OrpBHvqY3JcotaJyQgf1bK9tb2wHfWG6B_Guqrg9ZfbIzykzjJuHTtN0lXegyKMBDujVELiP5dJt2um9k7w7kNAFxwLyhMRZW4v"/>
+</div>
+<div class="relative z-10 text-center px-margin-mobile">
+<h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-primary mb-4 uppercase tracking-wider drop-shadow-md">About our online store</h1>
+<div class="w-24 h-1 bg-tertiary mx-auto mt-6"></div>
+</div>
+</section>
+<!-- Main Content Area - Bento Layout -->
+<section class="w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-section-padding">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Left Image Column (Spans 5 cols) -->
+<div class="md:col-span-5 flex flex-col gap-6">
+<div class="relative rounded overflow-hidden shadow-md border border-outline-variant bg-white p-2">
+<img alt="Head office showroom" class="w-full h-auto object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-500" data-alt="A sharp, high-contrast architectural photograph of a modern industrial showroom facility. The building features clean lines, expansive glass windows, and a structured steel frame painted in slate gray. Several bright orange agricultural tractors are neatly parked in front, contrasting sharply with the crisp white concrete plaza. The lighting is bright, natural daylight, casting sharp geometric shadows that emphasize the professional, reliable nature of the corporate dealership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARyhP5ObtpwAbdZ0d0PqnxNrv9ktH49wM2prMkHbUVI3S8GnUv_DGXk5x0eZtAmHhOF8eyYkHoZd1GMjhR8E7HjgHAkFRA4PFnpyM0P-MmOM1qyRmpSSlGdxIDF13yzCwV5XGVL9PBoF06rJKYXzxx7v_HkS7hVVCd3sTqIzl3HFTq1XcWIg4Qgy7cM9KIy5luWGDSzOD9Tc48Eh8vj9prVTd0Yp1StIXPUaCy7nn8_q19e3G2HXvwtlUnShE7zWbRQV53DUCx6nHI"/>
+<div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-4 border border-outline-variant shadow-sm flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Main Showroom</h3>
+<p class="text-secondary text-sm">Handwara Head Office</p>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">storefront</span>
+</div>
+</div>
+</div>
+<!-- Right Content Column (Spans 7 cols) -->
+<div class="md:col-span-7 flex flex-col gap-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6 relative pl-4 border-l-4 border-primary">
+                            Driven by Integrity. Powered by Kubota.
+                        </h2>
+<div class="prose max-w-none text-secondary font-body-lg leading-relaxed">
+<p class="mb-4">
+                                Established in 2010, The Golden Wheels has stood as a pillar of agricultural advancement in the region. As an Authorized Escorts Kubota dealer, we bring industrial precision and rugged reliability directly to the farmers and estate managers who cultivate our land.
+                            </p>
+<p>
+                                Our commitment extends beyond simple machinery sales. We operate a comprehensive support ecosystem designed to maximize uptime. From genuine spare parts inventory to expert servicing, our infrastructure is built to ensure your equipment performs flawlessly in the toughest conditions. The mechanical integrity of our products is matched only by the professional service of our team.
+                            </p>
+</div>
+</div>
+<!-- Key Points - Bento Grid Style -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+<!-- Point 1 -->
+<div class="bg-surface p-6 border border-outline-variant rounded shadow-[0px_2px_8px_rgba(44,62,80,0.08)] hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col gap-3">
+<div class="w-12 h-12 bg-primary-container rounded flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined filled">verified</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">15 Years of Service</h3>
+<p class="text-secondary text-sm">A decade and a half of dedicated partnership with the agricultural community, delivering uncompromised quality.</p>
+</div>
+<!-- Point 2 -->
+<div class="bg-surface p-6 border border-outline-variant rounded shadow-[0px_2px_8px_rgba(44,62,80,0.08)] hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col gap-3">
+<div class="w-12 h-12 bg-secondary rounded flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined">domain</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Head Office: Handwara</h3>
+<p class="text-secondary text-sm">Our primary showroom and central service hub, fully equipped to handle heavy machinery requirements.</p>
+</div>
+<!-- Point 3 -->
+<div class="bg-surface p-6 border border-outline-variant rounded shadow-[0px_2px_8px_rgba(44,62,80,0.08)] hover:shadow-md hover:-translate-y-1 transition-all duration-200 sm:col-span-2 flex flex-row items-center gap-6">
+<div class="w-12 h-12 bg-tertiary-container rounded flex items-center justify-center text-on-tertiary-container shrink-0">
+<span class="material-symbols-outlined">share_location</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Regional Branches</h3>
+<ul class="list-disc list-inside text-secondary text-sm grid grid-cols-2 gap-2">
+<li>Sopore Branch</li>
+<li>Bandipora Branch</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Social Share -->
+<div class="mt-8 pt-6 border-t border-outline-variant flex items-center gap-4">
+<span class="font-label-bold text-label-bold text-on-surface">Connect With Us:</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary rounded transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="w-10 h-10 border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary rounded transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="w-10 h-10 border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary rounded transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">link</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-secondary text-on-secondary full-width bottom w-full">
+<div class="w-full px-margin-mobile md:px-section-padding py-stack-lg flex flex-col md:flex-row justify-between max-w-container-max mx-auto gap-8">
+<!-- Brand & Copyright -->
+<div class="flex flex-col gap-4 max-w-sm">
+<span class="font-headline-md text-headline-md font-bold text-on-secondary">The Golden Wheels</span>
+<p class="font-body-md text-body-md text-secondary-fixed-dim opacity-80 hover:opacity-100 transition-opacity">
+                    © 2024 The Golden Wheels. Authorized Dealer Escorts Kubota.
+                </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-primary-fixed-dim">verified</span>
+<span class="text-sm font-label-bold">Official Escorts Kubota Partner</span>
+</div>
+</div>
+<!-- Links -->
+<div class="flex flex-col md:flex-row gap-8 md:gap-16">
+<nav class="flex flex-col gap-3">
+<a class="font-headline-sm text-headline-sm text-secondary-fixed-dim hover:text-white transition-all" href="#">Company Info</a>
+<a class="font-headline-sm text-headline-sm text-secondary-fixed-dim hover:text-white transition-all" href="#">Quick Links</a>
+</nav>
+<nav class="flex flex-col gap-3">
+<a class="font-headline-sm text-headline-sm text-secondary-fixed-dim hover:text-white transition-all" href="#">Contact Details</a>
+<a class="font-headline-sm text-headline-sm text-secondary-fixed-dim hover:text-white transition-all" href="#">Newsletter</a>
+<a class="font-headline-sm text-headline-sm text-secondary-fixed-dim hover:text-white transition-all" href="#">Social</a>
+</nav>
+</div>
+</div>
+</footer>
+</body></html>
