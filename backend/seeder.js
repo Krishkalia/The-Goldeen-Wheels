@@ -23,12 +23,12 @@ const seedData = async () => {
 
     // Create Admin
     const admin = await AdminUser.create({
-      username: 'admin',
+      username: 'goldenwheels',
       email: 'admin@goldenwheels.com',
-      password: 'admin123',
+      password: 'goldenwheels1',
       role: 'admin'
     });
-    console.log('Admin user created: admin');
+    console.log('Admin user created: goldenwheels');
 
     // Create Categories
     await Category.create(categories);

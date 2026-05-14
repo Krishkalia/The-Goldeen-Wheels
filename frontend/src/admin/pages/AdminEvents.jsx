@@ -148,17 +148,17 @@ const AdminEvents = () => {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-8">
       {/* Header Actions */}
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-        <div className="relative w-full md:w-96">
+      <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+        <div className="relative w-full lg:w-96">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
             <Search size={18} />
           </div>
           <input 
             type="text" 
             placeholder="Search events..." 
-            className="w-full bg-white border border-gray-100 pl-12 pr-4 py-3 rounded-xl focus:ring-1 focus:ring-accent-teal outline-none transition-all shadow-sm"
+            className="w-full bg-white border border-gray-100 pl-12 pr-4 py-3 rounded-xl focus:ring-1 focus:ring-accent-teal outline-none transition-all shadow-sm text-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -169,42 +169,42 @@ const AdminEvents = () => {
             setFormData({ title: '', date: '', time: '', location: '', description: '', status: 'Upcoming', images: [] });
             setIsModalOpen(true);
           }}
-          className="w-full md:w-auto bg-primary-red text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition-all"
+          className="w-full lg:w-auto bg-primary-red text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition-all active:scale-95 text-sm"
         >
           <Plus size={18} />
-          Create Event
+          <span>Create Event</span>
         </button>
       </div>
 
-      {/* Events Table/List */}
+      {/* Events Table Container */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
+        <div className="overflow-x-auto scrollbar-hide">
+          <table className="w-full text-left min-w-[800px] lg:min-w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Event Details</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Date & Time</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Location</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Event Details</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Date & Time</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Location</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
               {filteredEvents.map((event) => (
                 <tr key={event._id} className="hover:bg-gray-50/50 transition-colors">
-                  <td className="px-8 py-5">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center text-gray-400 shrink-0">
+                  <td className="px-4 md:px-8 py-5">
+                    <div className="flex items-center gap-3 md:gap-4">
+                      <div className="w-10 h-10 md:w-12 md:h-12 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center text-gray-400 shrink-0">
                         {event.images && event.images.length > 0 ? (
                           <img src={event.images[0].url} alt={event.title} className="w-full h-full object-cover" />
                         ) : (
                           <ImageIcon size={20} />
                         )}
                       </div>
-                      <span className="font-bold text-secondary-slate">{event.title}</span>
+                      <span className="font-bold text-secondary-slate text-sm truncate max-w-[150px] md:max-w-none">{event.title}</span>
                     </div>
                   </td>
-                  <td className="px-8 py-5">
+                  <td className="px-4 md:px-8 py-5">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 text-xs font-bold text-secondary-slate">
                         <Calendar size={14} className="text-accent-teal" />
@@ -216,32 +216,32 @@ const AdminEvents = () => {
                       </div>
                     </div>
                   </td>
-                  <td className="px-8 py-5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
-                      <MapPin size={14} className="text-primary-red" />
+                  <td className="px-4 md:px-8 py-5">
+                    <div className="flex items-center gap-2 text-xs font-medium text-gray-500 truncate max-w-[200px]">
+                      <MapPin size={14} className="text-primary-red shrink-0" />
                       {event.location}
                     </div>
                   </td>
-                  <td className="px-8 py-5">
-                    <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${
+                  <td className="px-4 md:px-8 py-5">
+                    <span className={`text-[9px] md:text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${
                       event.status === 'Upcoming' ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-400'
                     }`}>
                       {event.status}
                     </span>
                   </td>
-                  <td className="px-8 py-5 text-right">
-                    <div className="flex justify-end gap-2">
+                  <td className="px-4 md:px-8 py-5 text-right">
+                    <div className="flex justify-end gap-1 md:gap-2">
                       <button 
                         onClick={() => openEditModal(event)}
-                        className="p-2 text-gray-400 hover:text-accent-teal transition-colors"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-accent-teal transition-colors"
                       >
-                        <Edit2 size={18} />
+                        <Edit2 size={16} md:size={18} />
                       </button>
                       <button 
                         onClick={() => handleDelete(event._id)}
-                        className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-red-500 transition-colors"
                       >
-                        <Trash2 size={18} />
+                        <Trash2 size={16} md:size={18} />
                       </button>
                     </div>
                   </td>
@@ -252,37 +252,38 @@ const AdminEvents = () => {
         </div>
       </div>
 
-      {/* Add Event Modal */}
+      {/* Add Event Modal (Responsive) */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center lg:p-6">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm hidden lg:block"
               onClick={() => setIsModalOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 1, y: '100%' }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+              exit={{ opacity: 0, scale: 1, y: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="relative w-full h-full lg:h-auto lg:max-w-4xl bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
-              <div className="sticky top-0 bg-white p-8 border-b border-gray-100 flex justify-between items-center z-10">
-                <h3 className="text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">
+              <div className="p-4 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-20">
+                <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">
                   {editingEvent ? 'Edit Event' : 'Create New Event'}
                 </h3>
-                <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-primary-red transition-colors">
+                <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-primary-red transition-colors">
                   <X size={24} />
                 </button>
               </div>
               
-              <form onSubmit={handleSubmit}>
-                <div className="p-8 space-y-8">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <form onSubmit={handleSubmit} className="flex-grow overflow-hidden flex flex-col">
+                <div className="p-4 md:p-8 overflow-y-auto space-y-6 flex-grow pb-32 lg:pb-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
                     {/* Left Column: Details */}
-                    <div className="space-y-6">
+                    <div className="space-y-4 md:space-y-6">
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Event Title</label>
                         <input 
@@ -290,12 +291,12 @@ const AdminEvents = () => {
                           required
                           value={formData.title}
                           onChange={(e) => setFormData({...formData, title: e.target.value})}
-                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                           placeholder="e.g. Field Demonstration" 
                         />
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                         <div className="space-y-2">
                           <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Date</label>
                           <input 
@@ -303,7 +304,7 @@ const AdminEvents = () => {
                             required
                             value={formData.date}
                             onChange={(e) => setFormData({...formData, date: e.target.value})}
-                            className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                            className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                           />
                         </div>
                         <div className="space-y-2">
@@ -313,7 +314,7 @@ const AdminEvents = () => {
                             required
                             value={formData.time}
                             onChange={(e) => setFormData({...formData, time: e.target.value})}
-                            className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                            className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                             placeholder="e.g. 10:00 AM" 
                           />
                         </div>
@@ -326,7 +327,7 @@ const AdminEvents = () => {
                           required
                           value={formData.location}
                           onChange={(e) => setFormData({...formData, location: e.target.value})}
-                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                           placeholder="Venue Address" 
                         />
                       </div>
@@ -336,7 +337,7 @@ const AdminEvents = () => {
                         <select 
                           value={formData.status}
                           onChange={(e) => setFormData({...formData, status: e.target.value})}
-                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
+                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
                         >
                           <option value="Upcoming">Upcoming</option>
                           <option value="Past">Past</option>
@@ -349,26 +350,26 @@ const AdminEvents = () => {
                         <textarea 
                           value={formData.description}
                           onChange={(e) => setFormData({...formData, description: e.target.value})}
-                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[120px]" 
+                          className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[100px] text-sm" 
                           placeholder="Briefly describe the event..."
                         ></textarea>
                       </div>
                     </div>
 
                     {/* Right Column: Images */}
-                    <div className="space-y-6">
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">Event Images (Posters, Invitations, etc.)</label>
+                    <div className="space-y-4 md:space-y-6">
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">Event Images</label>
                       
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-3 md:gap-4">
                         {formData.images.map((img, idx) => (
-                          <div key={idx} className="relative group aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                          <div key={idx} className="relative group aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50 shadow-sm">
                             <img src={img.url} alt="Event" className="w-full h-full object-cover" />
                             <button 
                               type="button"
                               onClick={() => removeImage(idx)}
-                              className="absolute top-2 right-2 w-8 h-8 bg-primary-red text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="absolute top-2 right-2 w-8 h-8 bg-primary-red text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
                             >
-                              <X size={16} />
+                              <X size={14} />
                             </button>
                           </div>
                         ))}
@@ -378,14 +379,14 @@ const AdminEvents = () => {
                             type="button"
                             onClick={() => fileInputRef.current.click()}
                             disabled={uploading}
-                            className="aspect-video border-2 border-dashed border-gray-200 rounded-xl flex flex-col items-center justify-center gap-2 text-gray-400 hover:border-accent-teal hover:text-accent-teal transition-all disabled:opacity-50"
+                            className="aspect-video border-2 border-dashed border-gray-200 rounded-xl flex flex-col items-center justify-center gap-2 text-gray-400 hover:border-accent-teal hover:text-accent-teal hover:bg-accent-teal/5 transition-all disabled:opacity-50"
                           >
                             {uploading ? (
-                              <div className="w-6 h-6 border-2 border-accent-teal border-t-transparent rounded-full animate-spin"></div>
+                              <div className="w-5 h-5 border-2 border-accent-teal border-t-transparent rounded-full animate-spin"></div>
                             ) : (
                               <>
-                                <Upload size={24} />
-                                <span className="text-[10px] font-bold uppercase tracking-widest">Add Images</span>
+                                <Upload size={20} />
+                                <span className="text-[9px] font-black uppercase tracking-widest">Upload</span>
                               </>
                             )}
                           </button>
@@ -399,17 +400,23 @@ const AdminEvents = () => {
                         className="hidden" 
                         accept="image/*"
                       />
-                      <p className="text-[10px] text-gray-400 italic">Tip: You can select multiple images at once (Posters, Brochures, Invitation Cards).</p>
+                      <p className="text-[10px] text-gray-400 italic">Select posters, invitations or brochures.</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-8 bg-gray-50 flex justify-end gap-4">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-3 font-bold text-gray-400 hover:text-secondary-slate">Cancel</button>
+                <div className="p-4 md:p-8 bg-gray-50 border-t border-gray-100 flex gap-3 sticky bottom-0 z-20">
+                  <button 
+                    type="button" 
+                    onClick={() => setIsModalOpen(false)} 
+                    className="flex-1 lg:flex-none px-6 py-3 font-bold text-gray-500 hover:text-secondary-slate text-sm transition-colors"
+                  >
+                    Cancel
+                  </button>
                   <button 
                     type="submit" 
                     disabled={uploading}
-                    className="bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 hover:scale-105 transition-all disabled:opacity-50"
+                    className="flex-[2] lg:flex-none bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 disabled:opacity-50 transition-all active:scale-95 text-sm"
                   >
                     {editingEvent ? 'Update Event' : 'Publish Event'}
                   </button>

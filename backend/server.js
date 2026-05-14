@@ -57,10 +57,29 @@ app.use('/api/upload', require('./routes/upload'));
 app.use('/api/events', require('./routes/events'));
 app.use('/api/team', require('./routes/team'));
 
+// Health check route for keep-awake
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'Heartbeat active' });
+});
+
 // Basic route
 app.get('/', (req, res) => {
   res.send('Golden Wheels API is running...');
 });
+
+// --- KEEP AWAKE LOGIC (Render Free Tier) ---
+const https = require('https');
+const BACKEND_URL = process.env.BACKEND_URL;
+
+if (BACKEND_URL) {
+  setInterval(() => {
+    https.get(`${BACKEND_URL}/api/health`, (res) => {
+      console.log(`Self-ping successful: ${res.statusCode}`);
+    }).on('error', (err) => {
+      console.error(`Self-ping failed: ${err.message}`);
+    });
+  }, 14 * 60 * 1000); // Ping every 14 minutes
+}
 
 // Error handler middleware
 app.use(errorHandler);

@@ -243,108 +243,107 @@ const AdminProducts = () => {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-8">
       {/* Header Actions */}
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-        <div className="relative w-full md:w-96">
+      <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+        <div className="relative w-full lg:w-96">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
             <Search size={18} />
           </div>
           <input 
             type="text" 
             placeholder="Search products..." 
-            className="w-full bg-white border border-gray-100 pl-12 pr-4 py-3 rounded-xl focus:ring-1 focus:ring-accent-teal outline-none transition-all shadow-sm"
+            className="w-full bg-white border border-gray-100 pl-12 pr-4 py-3 rounded-xl focus:ring-1 focus:ring-accent-teal outline-none transition-all shadow-sm text-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="flex gap-4 w-full md:w-auto">
-          <button className="flex-grow md:flex-grow-0 bg-white border border-gray-100 px-6 py-3 rounded-xl font-bold text-secondary-slate hover:bg-gray-50 flex items-center justify-center gap-2 shadow-sm">
+        <div className="flex flex-row gap-3">
+          <button className="flex-1 lg:flex-none bg-white border border-gray-100 px-4 md:px-6 py-3 rounded-xl font-bold text-secondary-slate hover:bg-gray-50 flex items-center justify-center gap-2 shadow-sm text-sm">
             <Filter size={18} />
-            Filters
+            <span className="hidden sm:inline">Filters</span>
           </button>
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="flex-grow md:flex-grow-0 bg-primary-red text-white px-6 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20"
+            className="flex-[2] lg:flex-none bg-primary-red text-white px-4 md:px-6 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 text-sm"
           >
             <Plus size={18} />
-            Add Product
+            <span>Add Product</span>
           </button>
         </div>
       </div>
 
-      {/* Products Table */}
+      {/* Products Table Container */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
+        <div className="overflow-x-auto scrollbar-hide">
+          <table className="w-full text-left min-w-[800px] lg:min-w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Product</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Category</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Price</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Stock</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Product</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Category</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Price</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Stock</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
               {filteredProducts.map((product) => (
                 <tr key={product._id} className="hover:bg-gray-50/50 transition-colors">
-                  <td className="px-8 py-5">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 shrink-0 overflow-hidden">
+                  <td className="px-4 md:px-8 py-5">
+                    <div className="flex items-center gap-3 md:gap-4">
+                      <div className="w-10 h-10 md:w-12 md:h-12 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 shrink-0 overflow-hidden">
                         {product.images && product.images[0] ? (
                           <img src={product.images[0].url} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <Package size={20} />
                         )}
                       </div>
-                      <span className="font-bold text-secondary-slate">{product.name}</span>
+                      <span className="font-bold text-secondary-slate text-sm truncate max-w-[120px] md:max-w-none">{product.name}</span>
                     </div>
                   </td>
-                  <td className="px-8 py-5">
-                    <span className="text-sm text-gray-500 font-semibold">{product.category}</span>
+                  <td className="px-4 md:px-8 py-5">
+                    <span className="text-xs md:text-sm text-gray-500 font-semibold">{product.category}</span>
                   </td>
-                  <td className="px-8 py-5">
-                    <span className="text-sm font-bold text-secondary-slate">
+                  <td className="px-4 md:px-8 py-5">
+                    <span className="text-xs md:text-sm font-bold text-secondary-slate">
                       {product.price ? `₹${product.price.toLocaleString()}` : 'Enquiry'}
                     </span>
                   </td>
-                  <td className="px-8 py-5">
-                    <span className={`text-sm font-bold ${product.stock < 10 ? 'text-red-500' : 'text-gray-500'}`}>
+                  <td className="px-4 md:px-8 py-5">
+                    <span className={`text-xs md:text-sm font-bold ${product.stock < 10 ? 'text-red-500' : 'text-gray-500'}`}>
                       {product.stock} units
                     </span>
                   </td>
-                  <td className="px-8 py-5">
+                  <td className="px-4 md:px-8 py-5">
                     <button 
                       onClick={() => handleToggleStatus(product)}
-                      className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest transition-all hover:scale-105 ${
+                      className={`text-[9px] md:text-[10px] font-bold px-2 md:px-3 py-1 rounded-full uppercase tracking-widest transition-all hover:scale-105 ${
                         product.status === 'Active' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
                       }`}
                     >
                       {product.status === 'Active' ? 'Active' : 'Inactive'}
                     </button>
                   </td>
-                  <td className="px-8 py-5 text-right">
-                    <div className="flex justify-end gap-2">
+                  <td className="px-4 md:px-8 py-5 text-right">
+                    <div className="flex justify-end gap-1 md:gap-2">
                       <button 
                         onClick={() => handleToggleStatus(product)}
-                        className="p-2 text-gray-400 hover:text-accent-teal transition-colors"
-                        title="Toggle Status"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-accent-teal transition-colors"
                       >
-                        <Eye size={18} />
+                        <Eye size={16} md:size={18} />
                       </button>
                       <button 
                         onClick={() => openEditModal(product)}
-                        className="p-2 text-gray-400 hover:text-primary-red transition-colors"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-primary-red transition-colors"
                       >
-                        <Edit2 size={18} />
+                        <Edit2 size={16} md:size={18} />
                       </button>
                       <button 
                         onClick={() => handleDelete(product._id)}
-                        className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-red-500 transition-colors"
                       >
-                        <Trash2 size={18} />
+                        <Trash2 size={16} md:size={18} />
                       </button>
                     </div>
                   </td>
@@ -355,42 +354,45 @@ const AdminProducts = () => {
         </div>
 
         {/* Pagination */}
-        <div className="p-8 border-t border-gray-50 flex justify-between items-center">
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Page 1 of 5</p>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 bg-gray-100 text-gray-400 rounded-lg text-xs font-bold uppercase tracking-widest cursor-not-allowed">Previous</button>
-            <button className="px-4 py-2 bg-white border border-gray-100 text-secondary-slate rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-gray-50">Next</button>
+        <div className="p-4 md:p-8 border-t border-gray-50 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest order-2 sm:order-1 text-center">Page 1 of 5</p>
+          <div className="flex gap-2 order-1 sm:order-2 w-full sm:w-auto">
+            <button className="flex-1 sm:flex-none px-4 py-2 bg-gray-100 text-gray-400 rounded-lg text-[10px] font-bold uppercase tracking-widest cursor-not-allowed">Prev</button>
+            <button className="flex-1 sm:flex-none px-4 py-2 bg-white border border-gray-100 text-secondary-slate rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-gray-50">Next</button>
           </div>
         </div>
       </div>
 
-      {/* Add Product Modal (Simplified) */}
+      {/* Add Product Modal (Responsive) */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center lg:p-6">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm hidden lg:block"
               onClick={() => setIsModalOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 1, y: '100%' }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden"
+              exit={{ opacity: 0, scale: 1, y: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="relative w-full h-full lg:h-auto lg:max-w-4xl bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
-              <div className="p-8 border-b border-gray-100 flex justify-between items-center">
-                <h3 className="text-2xl font-heading font-bold text-secondary-slate">Add New Product</h3>
-                <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-primary-red">
+              <div className="p-4 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-10">
+                <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate">
+                  {editingProduct ? 'Edit Product' : 'Add New Product'}
+                </h3>
+                <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-primary-red transition-colors">
                   <X size={24} />
                 </button>
               </div>
               
-              <form onSubmit={handleSubmit}>
-                <div className="p-8 max-h-[60vh] overflow-y-auto space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="flex-grow overflow-hidden flex flex-col">
+                <div className="p-4 md:p-8 overflow-y-auto space-y-6 flex-grow pb-32 lg:pb-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Product Name</label>
                       <input 
@@ -398,7 +400,7 @@ const AdminProducts = () => {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                       />
                     </div>
                     <div className="space-y-2">
@@ -407,7 +409,7 @@ const AdminProducts = () => {
                         required
                         value={formData.category}
                         onChange={(e) => setFormData({...formData, category: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
                       >
                         <option value="">Select Category</option>
                         {categories.map(cat => (
@@ -417,14 +419,14 @@ const AdminProducts = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Sub-Category / Brand</label>
                       <input 
                         type="text" 
                         value={formData.subcategory}
                         onChange={(e) => setFormData({...formData, subcategory: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                       />
                     </div>
                     <div className="space-y-2">
@@ -433,7 +435,7 @@ const AdminProducts = () => {
                         type="number" 
                         value={formData.stock}
                         onChange={(e) => setFormData({...formData, stock: parseInt(e.target.value)})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                       />
                     </div>
                     <div className="space-y-2">
@@ -443,7 +445,7 @@ const AdminProducts = () => {
                         required
                         value={formData.price}
                         onChange={(e) => setFormData({...formData, price: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                         placeholder="e.g. 500000"
                       />
                     </div>
@@ -452,7 +454,7 @@ const AdminProducts = () => {
                       <select 
                         value={formData.status}
                         onChange={(e) => setFormData({...formData, status: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
                       >
                         <option value="Active">Active</option>
                         <option value="Inactive">Inactive</option>
@@ -466,7 +468,7 @@ const AdminProducts = () => {
                       required
                       value={formData.description}
                       onChange={(e) => setFormData({...formData, description: e.target.value})}
-                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[100px]" 
+                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[100px] text-sm" 
                     />
                   </div>
 
@@ -479,101 +481,46 @@ const AdminProducts = () => {
                         value={newFeature}
                         onChange={(e) => setNewFeature(e.target.value)}
                         placeholder="Add a feature..."
-                        className="flex-grow bg-gray-50 border border-gray-100 px-4 py-2 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
+                        className="flex-grow bg-gray-50 border border-gray-100 px-4 py-2 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
                       />
                       <button 
                         type="button"
                         onClick={addFeature}
-                        className="bg-accent-teal text-white px-4 py-2 rounded-lg font-bold hover:bg-opacity-90"
+                        className="bg-accent-teal text-white px-4 py-2 rounded-lg font-bold hover:bg-opacity-90 transition-all active:scale-95"
                       >
-                        Add
+                        <Plus size={18} />
                       </button>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {formData.features.map((feature, idx) => (
                         <div key={idx} className="bg-gray-100 px-3 py-1 rounded-full flex items-center gap-2">
-                          <span className="text-xs font-medium">{feature}</span>
+                          <span className="text-[10px] font-bold text-gray-600">{feature}</span>
                           <button type="button" onClick={() => removeFeature(idx)} className="text-gray-400 hover:text-red-500">
-                            <X size={14} />
+                            <X size={12} />
                           </button>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Manual Reviews Section */}
-                  <div className="space-y-4 border-t border-gray-100 pt-6">
-                    <label className="text-sm font-bold text-secondary-slate uppercase tracking-tight">Manual Reviews</label>
-                    <div className="space-y-3 bg-gray-50 p-4 rounded-xl">
-                      <input 
-                        type="text"
-                        placeholder="Reviewer Name"
-                        value={newReview.reviewerName}
-                        onChange={(e) => setNewReview({...newReview, reviewerName: e.target.value})}
-                        className="w-full bg-white border border-gray-100 px-4 py-2 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
-                      />
-                      <textarea 
-                        placeholder="Review Comment"
-                        value={newReview.comment}
-                        onChange={(e) => setNewReview({...newReview, comment: e.target.value})}
-                        className="w-full bg-white border border-gray-100 px-4 py-2 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[80px]"
-                      />
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <label className="text-xs font-bold text-gray-400">Rating:</label>
-                          <select 
-                            value={newReview.rating}
-                            onChange={(e) => setNewReview({...newReview, rating: parseInt(e.target.value)})}
-                            className="bg-white border border-gray-100 px-2 py-1 rounded"
-                          >
-                            {[5,4,3,2,1].map(n => <option key={n} value={n}>{n} Stars</option>)}
-                          </select>
-                        </div>
-                        <button 
-                          type="button"
-                          onClick={addReview}
-                          className="bg-secondary-slate text-white px-4 py-2 rounded-lg font-bold text-xs hover:bg-opacity-90"
-                        >
-                          Add Review
-                        </button>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      {formData.adminReviews.map((review, idx) => (
-                        <div key={idx} className="bg-white border border-gray-100 p-3 rounded-xl flex justify-between items-start shadow-sm">
-                          <div>
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="font-bold text-xs">{review.reviewerName}</span>
-                              <span className="bg-accent-gold/10 text-accent-gold text-[10px] font-black px-2 py-0.5 rounded-full">{review.rating} ★</span>
-                            </div>
-                            <p className="text-xs text-gray-500 italic">"{review.comment}"</p>
-                          </div>
-                          <button type="button" onClick={() => removeReview(idx)} className="text-gray-400 hover:text-red-500">
-                            <X size={16} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
+                  <div className="space-y-4">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Images</label>
-                    <div className="grid grid-cols-4 gap-4 mb-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {formData.images.map((img, idx) => (
-                        <div key={idx} className="relative aspect-square rounded-lg overflow-hidden border border-gray-100">
+                        <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-gray-100 shadow-sm group">
                           <img src={img.url} alt="" className="w-full h-full object-cover" />
                           <button 
                             type="button"
                             onClick={() => setFormData({...formData, images: formData.images.filter((_, i) => i !== idx)})}
-                            className="absolute top-1 right-1 bg-red-500 text-white p-1 rounded-full"
+                            className="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"
                           >
-                            <X size={10} />
+                            <X size={12} />
                           </button>
                         </div>
                       ))}
-                      <label className="aspect-square rounded-lg border-2 border-dashed border-gray-200 flex flex-col items-center justify-center cursor-pointer hover:border-accent-teal transition-colors">
-                        <Plus size={20} className="text-gray-400" />
-                        <span className="text-[8px] font-bold text-gray-400 uppercase mt-1">Add Image</span>
+                      <label className="aspect-square rounded-xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center cursor-pointer hover:border-accent-teal hover:bg-accent-teal/5 transition-all">
+                        <Plus size={24} className="text-gray-400" />
+                        <span className="text-[8px] font-black text-gray-400 uppercase mt-2">Upload</span>
                         <input type="file" multiple className="hidden" onChange={handleImageUpload} />
                       </label>
                     </div>
@@ -583,30 +530,30 @@ const AdminProducts = () => {
                   <div className="space-y-2 border-t border-gray-100 pt-6">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Product Brochure (PDF)</label>
                     <div className="flex items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
-                      <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary-red shadow-sm">
-                        <FileText size={24} />
+                      <div className="w-10 h-10 md:w-12 md:h-12 bg-white rounded-lg flex items-center justify-center text-primary-red shadow-sm shrink-0">
+                        <FileText size={20} />
                       </div>
-                      <div className="flex-grow">
+                      <div className="flex-grow min-w-0">
                         {formData.brochure ? (
                           <div className="flex justify-between items-center">
-                            <div>
-                              <p className="text-xs font-bold text-secondary-slate line-clamp-1">{formData.brochure.fileName || 'brochure.pdf'}</p>
-                              <p className="text-[10px] text-green-500 font-bold uppercase">Uploaded</p>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-secondary-slate truncate">{formData.brochure.fileName || 'brochure.pdf'}</p>
+                              <p className="text-[9px] text-green-500 font-bold uppercase">Ready</p>
                             </div>
                             <button 
                               type="button" 
                               onClick={() => setFormData({...formData, brochure: null})}
-                              className="text-gray-400 hover:text-red-500"
+                              className="text-gray-400 hover:text-red-500 p-2"
                             >
                               <X size={18} />
                             </button>
                           </div>
                         ) : (
                           <div>
-                            <p className="text-xs font-bold text-gray-400 italic">No brochure uploaded</p>
-                            <label className="text-[10px] text-accent-teal font-black uppercase cursor-pointer hover:underline">
-                              {uploading ? 'Uploading...' : 'Upload Brochure'}
-                              <input type="file" className="hidden" accept=".pdf,.doc,.docx" onChange={handleBrochureUpload} disabled={uploading} />
+                            <p className="text-xs font-bold text-gray-400 italic mb-1">No brochure</p>
+                            <label className="text-[9px] text-accent-teal font-black uppercase cursor-pointer hover:underline">
+                              {uploading ? 'Working...' : 'Upload PDF'}
+                              <input type="file" className="hidden" accept=".pdf" onChange={handleBrochureUpload} disabled={uploading} />
                             </label>
                           </div>
                         )}
@@ -615,14 +562,20 @@ const AdminProducts = () => {
                   </div>
                 </div>
 
-                <div className="p-8 bg-gray-50 flex justify-end gap-4">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-3 font-bold text-gray-400 hover:text-secondary-slate">Cancel</button>
+                <div className="p-4 md:p-8 bg-gray-50 border-t border-gray-100 flex gap-3 sticky bottom-0 z-10">
+                  <button 
+                    type="button" 
+                    onClick={() => setIsModalOpen(false)} 
+                    className="flex-1 lg:flex-none px-6 py-3 font-bold text-gray-500 hover:text-secondary-slate text-sm transition-colors"
+                  >
+                    Cancel
+                  </button>
                   <button 
                     type="submit" 
                     disabled={uploading}
-                    className="bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 disabled:opacity-50"
+                    className="flex-[2] lg:flex-none bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 disabled:opacity-50 transition-all active:scale-95 text-sm"
                   >
-                    {editingProduct ? 'Update Product' : 'Save Product'}
+                    {editingProduct ? 'Update Changes' : 'Create Product'}
                   </button>
                 </div>
               </form>

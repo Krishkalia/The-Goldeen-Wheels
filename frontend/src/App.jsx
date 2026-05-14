@@ -23,8 +23,22 @@ import AdminTeam from './admin/pages/AdminTeam';
 import Login from './admin/pages/Login';
 
 import { Toaster } from 'react-hot-toast';
+import api from './services/api';
 
 function App() {
+  // Keep-alive: Ping backend on load to wake up Render free tier
+  React.useEffect(() => {
+    const wakeUpBackend = async () => {
+      try {
+        await api.get('/health');
+        console.log('Backend wake-up ping successful');
+      } catch (err) {
+        console.error('Backend wake-up failed:', err.message);
+      }
+    };
+    wakeUpBackend();
+  }, []);
+
   return (
     <Router>
       <Toaster position="top-center" reverseOrder={false} />

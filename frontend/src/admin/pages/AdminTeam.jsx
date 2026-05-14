@@ -152,17 +152,17 @@ const AdminTeam = () => {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4 md:space-y-8">
       {/* Header Actions */}
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-        <div className="relative w-full md:w-96">
+      <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+        <div className="relative w-full lg:w-96">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
             <Search size={18} />
           </div>
           <input 
             type="text" 
             placeholder="Search team..." 
-            className="w-full bg-white border border-gray-100 pl-12 pr-4 py-3 rounded-xl focus:ring-1 focus:ring-accent-teal outline-none transition-all shadow-sm"
+            className="w-full bg-white border border-gray-100 pl-12 pr-4 py-3 rounded-xl focus:ring-1 focus:ring-accent-teal outline-none transition-all shadow-sm text-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -172,33 +172,33 @@ const AdminTeam = () => {
             resetForm();
             setIsModalOpen(true);
           }}
-          className="w-full md:w-auto bg-primary-red text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition-all"
+          className="w-full lg:w-auto bg-primary-red text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition-all active:scale-95 text-sm"
         >
           <Plus size={18} />
-          Add Member
+          <span>Add Member</span>
         </button>
       </div>
 
-      {/* Team List */}
+      {/* Team List Container */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
+        <div className="overflow-x-auto scrollbar-hide">
+          <table className="w-full text-left min-w-[800px] lg:min-w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Member</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Role</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Type</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Order</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
-                <th className="px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Member</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Role</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Type</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Order</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
               {filteredTeam.map((member) => (
                 <tr key={member._id} className="hover:bg-gray-50/50 transition-colors">
-                  <td className="px-8 py-5">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-100">
+                  <td className="px-4 md:px-8 py-5">
+                    <div className="flex items-center gap-3 md:gap-4">
+                      <div className="w-10 h-10 md:w-12 md:h-12 rounded-lg overflow-hidden shrink-0 border border-gray-100">
                         {member.image?.url ? (
                           <img src={member.image.url} alt={member.name} className="w-full h-full object-cover" />
                         ) : (
@@ -207,38 +207,38 @@ const AdminTeam = () => {
                           </div>
                         )}
                       </div>
-                      <span className="font-bold text-secondary-slate">{member.name}</span>
+                      <span className="font-bold text-secondary-slate text-sm truncate max-w-[150px] md:max-w-none">{member.name}</span>
                     </div>
                   </td>
-                  <td className="px-8 py-5 text-sm text-gray-500">{member.role}</td>
-                  <td className="px-8 py-5 text-sm">
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${
+                  <td className="px-4 md:px-8 py-5 text-xs md:text-sm text-gray-500 font-medium">{member.role}</td>
+                  <td className="px-4 md:px-8 py-5 text-sm">
+                    <span className={`px-2.5 md:px-3 py-1 rounded-full text-[8px] md:text-[10px] font-bold uppercase tracking-widest ${
                       member.type === 'Founder' ? 'bg-purple-100 text-purple-600' : 'bg-blue-100 text-blue-600'
                     }`}>
                       {member.type}
                     </span>
                   </td>
-                  <td className="px-8 py-5 text-sm text-gray-500">{member.order}</td>
-                  <td className="px-8 py-5">
-                    <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${
+                  <td className="px-4 md:px-8 py-5 text-xs md:text-sm text-gray-500 font-bold">{member.order}</td>
+                  <td className="px-4 md:px-8 py-5">
+                    <span className={`text-[8px] md:text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${
                       member.status === 'Active' ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-400'
                     }`}>
                       {member.status}
                     </span>
                   </td>
-                  <td className="px-8 py-5 text-right">
-                    <div className="flex justify-end gap-2">
+                  <td className="px-4 md:px-8 py-5 text-right">
+                    <div className="flex justify-end gap-1 md:gap-2">
                       <button 
                         onClick={() => openEditModal(member)}
-                        className="p-2 text-gray-400 hover:text-accent-teal transition-colors"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-accent-teal transition-colors"
                       >
-                        <Edit2 size={18} />
+                        <Edit2 size={16} md:size={18} />
                       </button>
                       <button 
                         onClick={() => handleDelete(member._id)}
-                        className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                        className="p-1.5 md:p-2 text-gray-400 hover:text-red-500 transition-colors"
                       >
-                        <Trash2 size={18} />
+                        <Trash2 size={16} md:size={18} />
                       </button>
                     </div>
                   </td>
@@ -249,39 +249,40 @@ const AdminTeam = () => {
         </div>
       </div>
 
-      {/* Modal */}
+      {/* Team Member Modal (Responsive) */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center lg:p-6">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm hidden lg:block"
               onClick={() => setIsModalOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 1, y: '100%' }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden"
+              exit={{ opacity: 0, scale: 1, y: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="relative w-full h-full lg:h-auto lg:max-w-2xl bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
-              <div className="p-8 border-b border-gray-100 flex justify-between items-center">
-                <h3 className="text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">
+              <div className="p-4 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-20">
+                <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">
                   {editingMember ? 'Edit Member' : 'Add New Member'}
                 </h3>
-                <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-primary-red transition-colors">
+                <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-primary-red transition-colors">
                   <X size={24} />
                 </button>
               </div>
               
-              <form onSubmit={handleSubmit}>
-                <div className="p-8 space-y-6 max-h-[60vh] overflow-y-auto">
+              <form onSubmit={handleSubmit} className="flex-grow overflow-hidden flex flex-col">
+                <div className="p-4 md:p-8 overflow-y-auto space-y-6 flex-grow pb-32 lg:pb-8">
                   {/* Image Upload */}
                   <div className="space-y-4">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Profile Image</label>
-                    <div className="flex items-center gap-6">
-                      <div className="w-24 h-24 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center overflow-hidden relative group">
+                    <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6">
+                      <div className="w-32 h-32 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center overflow-hidden relative group shrink-0">
                         {formData.image.url ? (
                           <img src={formData.image.url} alt="Preview" className="w-full h-full object-cover" />
                         ) : (
@@ -293,7 +294,7 @@ const AdminTeam = () => {
                           </div>
                         )}
                       </div>
-                      <div className="flex-grow space-y-2">
+                      <div className="flex-grow space-y-2 w-full text-center sm:text-left">
                         <input 
                           type="file" 
                           id="image-upload"
@@ -303,7 +304,7 @@ const AdminTeam = () => {
                         />
                         <label 
                           htmlFor="image-upload"
-                          className="inline-block bg-secondary-slate text-white px-6 py-2 rounded-lg text-sm font-bold cursor-pointer hover:bg-opacity-90 transition-all"
+                          className="inline-flex bg-secondary-slate text-white px-6 py-2.5 rounded-lg text-xs font-bold cursor-pointer hover:bg-opacity-90 transition-all w-full sm:w-auto justify-center"
                         >
                           {formData.image.url ? 'Change Image' : 'Upload Image'}
                         </label>
@@ -312,7 +313,7 @@ const AdminTeam = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Full Name</label>
                       <input 
@@ -320,7 +321,7 @@ const AdminTeam = () => {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                         placeholder="John Doe" 
                       />
                     </div>
@@ -331,19 +332,19 @@ const AdminTeam = () => {
                         required
                         value={formData.role}
                         onChange={(e) => setFormData({...formData, role: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                         placeholder="e.g. Sales Manager" 
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Type</label>
                       <select 
                         value={formData.type}
                         onChange={(e) => setFormData({...formData, type: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
                       >
                         <option value="Staff">Staff</option>
                         <option value="Founder">Founder</option>
@@ -355,7 +356,7 @@ const AdminTeam = () => {
                         type="number" 
                         value={formData.order}
                         onChange={(e) => setFormData({...formData, order: parseInt(e.target.value)})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                       />
                     </div>
                     <div className="space-y-2">
@@ -363,7 +364,7 @@ const AdminTeam = () => {
                       <select 
                         value={formData.status}
                         onChange={(e) => setFormData({...formData, status: e.target.value})}
-                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none"
+                        className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
                       >
                         <option value="Active">Active</option>
                         <option value="Inactive">Inactive</option>
@@ -376,15 +377,19 @@ const AdminTeam = () => {
                     <textarea 
                       value={formData.description}
                       onChange={(e) => setFormData({...formData, description: e.target.value})}
-                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[100px]" 
+                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none min-h-[100px] text-sm" 
                       placeholder="Short bio for founders..."
                     ></textarea>
                   </div>
                 </div>
 
-                <div className="p-8 bg-gray-50 flex justify-end gap-4">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-3 font-bold text-gray-400 hover:text-secondary-slate">Cancel</button>
-                  <button type="submit" disabled={uploading} className="bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 hover:scale-105 transition-all disabled:opacity-50">
+                <div className="p-4 md:p-8 bg-gray-50 flex gap-3 sticky bottom-0 z-20 border-t border-gray-100">
+                  <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 lg:flex-none px-6 py-3 font-bold text-gray-500 hover:text-secondary-slate text-sm transition-colors">Cancel</button>
+                  <button 
+                    type="submit" 
+                    disabled={uploading} 
+                    className="flex-[2] lg:flex-none bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 active:scale-95 transition-all disabled:opacity-50 text-sm"
+                  >
                     {editingMember ? 'Update Member' : 'Add Member'}
                   </button>
                 </div>

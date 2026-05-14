@@ -101,22 +101,22 @@ const AdminGallery = () => {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <div className="space-y-8">
-      <div className="flex justify-between items-center">
+    <div className="space-y-6 md:space-y-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-heading font-bold text-secondary-slate uppercase tracking-tight">Gallery Manager</h2>
-          <p className="text-gray-400 text-sm font-bold uppercase tracking-widest mt-1">Manage showcase images</p>
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-secondary-slate uppercase tracking-tight">Gallery Manager</h2>
+          <p className="text-gray-400 text-[10px] md:text-sm font-bold uppercase tracking-widest mt-1">Manage showcase images</p>
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="bg-primary-red text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-red-500/20 hover:scale-105 transition-all"
+          className="w-full sm:w-auto bg-primary-red text-white px-8 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 active:scale-95 transition-all text-sm"
         >
-          <Plus size={20} />
-          Add Image
+          <Plus size={18} />
+          <span>Add Image</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         {images.map((img) => (
           <motion.div
             key={img._id}
@@ -126,44 +126,52 @@ const AdminGallery = () => {
           >
             <img src={img.images?.[0]?.url || img.imageUrl} alt={img.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
             <div className="absolute inset-0 bg-secondary-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
-              <p className="text-white font-bold text-sm mb-2">{img.title}</p>
+              <p className="text-white font-bold text-sm mb-3 truncate">{img.title}</p>
               <button 
                 onClick={() => handleDelete(img._id)}
-                className="w-full bg-red-500 text-white py-2 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-red-600 transition-colors"
+                className="w-full bg-red-500 text-white py-2.5 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-red-600 transition-colors text-xs"
               >
-                <Trash2 size={16} />
-                Delete
+                <Trash2 size={14} />
+                Delete Image
               </button>
             </div>
+            {/* Mobile Action (Visible without hover) */}
+            <button 
+              onClick={() => handleDelete(img._id)}
+              className="absolute top-2 right-2 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg sm:hidden"
+            >
+              <Trash2 size={14} />
+            </button>
           </motion.div>
         ))}
       </div>
 
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center lg:p-6">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-secondary-black/60 backdrop-blur-sm hidden lg:block"
               onClick={() => setIsModalOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 1, y: '100%' }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden"
+              exit={{ opacity: 0, scale: 1, y: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="relative w-full h-full lg:h-auto lg:max-w-lg bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
-              <div className="p-8 border-b border-gray-100 flex justify-between items-center">
-                <h3 className="text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">Add Gallery Image</h3>
-                <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-primary-red transition-colors">
+              <div className="p-4 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-10">
+                <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">Add Gallery Image</h3>
+                <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-primary-red transition-colors">
                   <X size={24} />
                 </button>
               </div>
 
-              <form onSubmit={handleSubmit}>
-                <div className="p-8 space-y-6">
+              <form onSubmit={handleSubmit} className="flex-grow overflow-hidden flex flex-col">
+                <div className="p-4 md:p-8 overflow-y-auto space-y-6 flex-grow pb-32 lg:pb-8">
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Image Title</label>
                     <input 
@@ -171,16 +179,16 @@ const AdminGallery = () => {
                       required
                       value={formData.title}
                       onChange={(e) => setFormData({...formData, title: e.target.value})}
-                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none" 
-                      placeholder="e.g. Field Demonstration" 
+                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
+                      placeholder="e.g. Store Interior" 
                     />
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-4">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Upload Photo</label>
                     {formData.images.length > 0 ? (
-                      <div className="relative aspect-video rounded-xl overflow-hidden border border-gray-100">
-                        <img src={formData.images[0].url} alt="" className="w-full h-full object-cover" />
+                      <div className="relative aspect-video rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                        <img src={formData.images[0].url} alt="" className="w-full h-full object-contain md:object-cover" />
                         <button 
                           type="button"
                           onClick={() => setFormData({...formData, images: []})}
@@ -190,24 +198,24 @@ const AdminGallery = () => {
                         </button>
                       </div>
                     ) : (
-                      <label className="aspect-video rounded-xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center cursor-pointer hover:border-accent-teal transition-colors">
+                      <label className="aspect-video rounded-xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center cursor-pointer hover:border-accent-teal transition-colors bg-gray-50">
                         <ImageIcon size={32} className="text-gray-300 mb-2" />
-                        <span className="text-sm font-bold text-gray-400">Click to upload image</span>
+                        <span className="text-xs font-bold text-gray-400">Tap to select image</span>
                         <input type="file" className="hidden" onChange={handleImageUpload} />
                       </label>
                     )}
-                    {uploading && <p className="text-xs font-bold text-accent-teal animate-pulse mt-2 text-center">Uploading to Cloudinary...</p>}
+                    {uploading && <p className="text-[10px] font-bold text-accent-teal animate-pulse mt-2 text-center uppercase tracking-widest">Uploading to Cloudinary...</p>}
                   </div>
                 </div>
 
-                <div className="p-8 bg-gray-50 flex justify-end gap-4">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-3 font-bold text-gray-400 hover:text-secondary-slate transition-colors">Cancel</button>
+                <div className="p-4 md:p-8 bg-gray-50 flex gap-3 sticky bottom-0 z-10 border-t border-gray-100">
+                  <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 lg:flex-none px-6 py-3 font-bold text-gray-500 hover:text-secondary-slate text-sm transition-colors">Cancel</button>
                   <button 
                     type="submit" 
                     disabled={uploading || formData.images.length === 0}
-                    className="bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 hover:scale-105 transition-all disabled:opacity-50"
+                    className="flex-[2] lg:flex-none bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 active:scale-95 transition-all disabled:opacity-50 text-sm"
                   >
-                    Publish to Gallery
+                    Publish Image
                   </button>
                 </div>
               </form>
