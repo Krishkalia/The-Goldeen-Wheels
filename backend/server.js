@@ -17,8 +17,13 @@ require('./config/cloudinary');
 
 const app = express();
 
-// Trust proxy for Render/Vercel (needed for rate-limiting)
+// Trust proxy for Render/Vercel
 app.set('trust proxy', 1);
+
+// Health check route - MUST BE ABOVE ROUTES AND MOST MIDDLEWARE
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'Heartbeat active' });
+});
 
 // Body parser
 app.use(express.json());
@@ -26,24 +31,36 @@ app.use(express.json());
 // --- TARGETED PROTECTION ---
 const rateLimit = require('express-rate-limit');
 
-// Protect Login Route (Prevent Brute Force)
+// Protect Login Route
 const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // Limit each IP to 10 login attempts per window
+  windowMs: 15 * 60 * 1000,
+  max: 10,
   message: {
     success: false,
     error: 'Too many login attempts from this IP, please try again after 15 minutes'
-  },
-  standardHeaders: true,
-  legacyHeaders: false,
+  }
 });
 
-// Apply limiter ONLY to login
 app.use('/api/auth/login', loginLimiter);
 
-// Enable CORS
+// Enable CORS with Production Fallback
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'https://the-goldeen-wheels.vercel.app',
+  'https://the-goldeen-wheels-krishkalias-projects.vercel.app'
+];
+
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV === 'development') {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
 
@@ -59,11 +76,6 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/events', require('./routes/events'));
 app.use('/api/team', require('./routes/team'));
-
-// Health check route for keep-awake
-app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok', message: 'Heartbeat active' });
-});
 
 // Basic route
 app.get('/', (req, res) => {
