@@ -54,14 +54,23 @@ exports.uploadImage = async (req, res, next) => {
       return res.status(400).json({ success: false, error: 'Please upload a file' });
     }
 
-    // Return the public URL for the frontend
-    const url = `/uploads/${req.file.filename}`;
+    // Upload to Cloudinary
+    const result = await cloudinary.uploader.upload(req.file.path, {
+      folder: 'golden_wheels_general',
+      use_filename: true,
+      unique_filename: true
+    });
+
+    // Delete local file after Cloudinary upload
+    if (fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
 
     res.status(200).json({
       success: true,
       data: {
-        publicId: req.file.filename,
-        url: url
+        publicId: result.public_id,
+        url: result.secure_url
       }
     });
   } catch (err) {
@@ -157,16 +166,30 @@ exports.uploadPdf = async (req, res, next) => {
       return res.status(400).json({ success: false, error: 'Please upload a file' });
     }
 
+    // Upload to Cloudinary
+    const result = await cloudinary.uploader.upload(req.file.path, {
+      folder: 'golden_wheels_brochures',
+      resource_type: 'raw', // Critical for PDFs
+      use_filename: true,
+      unique_filename: true
+    });
+
+    // Delete local file after Cloudinary upload
+    if (fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
+
     res.status(200).json({
       success: true,
       data: {
-        publicId: req.file.filename,
-        url: `/uploads/${req.file.filename}`,
+        publicId: result.public_id,
+        url: result.secure_url,
         fileName: req.file.originalname
       }
     });
   } catch (err) {
-    next(err);
+    console.error('PDF Upload Error:', err);
+    res.status(500).json({ success: false, error: 'PDF upload failed' });
   }
 };
 
