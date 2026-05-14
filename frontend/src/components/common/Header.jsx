@@ -55,73 +55,69 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <nav className={`transition-all duration-300 w-full z-50 ${isScrolled || isOpen ? 'bg-white shadow-md py-2 fixed top-0 left-0' : 'bg-white py-4 relative'}`}>
-        <div className="container-custom flex justify-between items-center">
-          {/* Logo & Brand */}
-          <Link to="/" className="flex items-center gap-4 group">
-            <img src={logo} alt="TGW Logo" className={`${isScrolled ? 'h-12' : 'h-16 md:h-20'} w-auto transition-all duration-300 group-hover:scale-110`} />
-            <div className="flex flex-col">
-              <span className={`font-heading font-bold text-primary-red leading-none transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>The Golden</span>
-              <span className={`font-heading font-bold text-secondary-slate leading-none transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>Wheels</span>
-            </div>
-          </Link>
+      {/* Main Navigation Container */}
+      <nav className={`w-full z-[100] sticky top-0 transition-all duration-300 ${isScrolled || isOpen ? 'bg-white shadow-md py-2' : 'bg-white py-4'}`}>
+        <div className="container-custom">
+          <div className="flex justify-between items-center">
+            {/* Logo & Brand */}
+            <Link to="/" className="flex items-center gap-4 group">
+              <img src={logo} alt="TGW Logo" className={`${isScrolled ? 'h-12' : 'h-16 md:h-20'} w-auto transition-all duration-300 group-hover:scale-110`} />
+              <div className="flex flex-col">
+                <span className={`font-heading font-bold text-primary-red leading-none transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>The Golden</span>
+                <span className={`font-heading font-bold text-secondary-slate leading-none transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>Wheels</span>
+              </div>
+            </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`text-sm font-semibold uppercase tracking-wider transition-colors relative group ${
-                  location.pathname === link.path ? 'text-accent-teal' : 'text-secondary-slate hover:text-accent-teal'
-                }`}
-              >
-                {link.name}
-                <span className={`absolute -bottom-1 left-0 w-full h-0.5 bg-accent-teal transition-transform duration-300 ${
-                  location.pathname === link.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                }`}></span>
-              </Link>
-            ))}
-          </div>
-
-          {/* Action Icons */}
-          <div className="hidden lg:flex items-center gap-5 text-secondary-slate">
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button className="lg:hidden text-secondary-slate" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Nav Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
-          >
-            <div className="container-custom py-6 flex flex-col gap-4">
+            {/* Desktop Nav */}
+            <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className="text-lg font-semibold text-secondary-slate border-b border-gray-50 pb-2"
-                  onClick={() => setIsOpen(false)}
+                  className={`text-sm font-semibold uppercase tracking-wider transition-colors relative group ${
+                    location.pathname === link.path ? 'text-accent-teal' : 'text-secondary-slate hover:text-accent-teal'
+                  }`}
                 >
                   {link.name}
+                  <span className={`absolute -bottom-1 left-0 w-full h-0.5 bg-accent-teal transition-transform duration-300 ${
+                    location.pathname === link.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}></span>
                 </Link>
               ))}
-              <div className="flex gap-6 mt-4">
-              </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Mobile Menu Button */}
+            <button className="lg:hidden text-secondary-slate" onClick={() => setIsOpen(!isOpen)}>
+              {isOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+
+          {/* Mobile Nav Menu - Inside Nav to ensure sticky behavior */}
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="lg:hidden bg-white border-t border-gray-100 mt-4 overflow-hidden"
+              >
+                <div className="py-6 flex flex-col gap-4">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.name}
+                      to={link.path}
+                      className="text-lg font-semibold text-secondary-slate border-b border-gray-50 pb-2"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </nav>
     </header>
   );
 };
