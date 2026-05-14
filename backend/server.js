@@ -50,9 +50,14 @@ app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV === 'development') {
+    
+    const isVercel = origin.endsWith('.vercel.app');
+    const isLocal = origin.includes('localhost');
+    
+    if (isVercel || isLocal || process.env.NODE_ENV === 'development') {
       callback(null, true);
     } else {
+      console.error(`CORS REJECTED Origin: ${origin}`);
       callback(new Error('Not allowed by CORS'));
     }
   },
