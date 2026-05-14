@@ -17,6 +17,9 @@ require('./config/cloudinary');
 
 const app = express();
 
+// Trust proxy for Render/Vercel (needed for rate-limiting)
+app.set('trust proxy', 1);
+
 // Body parser
 app.use(express.json());
 
