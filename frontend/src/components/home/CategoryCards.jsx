@@ -41,7 +41,7 @@ const CategoryCards = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -10, scale: 1.02 }}
-              className="group relative h-[320px] rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-all duration-500"
+              className="group relative h-[220px] md:h-[350px] rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-all duration-500"
             >
               <img 
                 src={category.image || 'https://images.unsplash.com/photo-1594488311317-0238e833633d?q=80&w=600&auto=format&fit=crop'} 
@@ -49,17 +49,14 @@ const CategoryCards = () => {
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary-black/90 via-secondary-black/20 to-transparent"></div>
-              <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                <h3 className="text-xl font-heading font-bold text-white mb-4 uppercase tracking-wider">{category.name}</h3>
+              <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
+                <h3 className="text-lg md:text-xl font-heading font-bold text-white mb-2 md:mb-4 uppercase tracking-wider">{category.name}</h3>
                 <Link 
                   to={`/products`} 
-                  onClick={() => {
-                    // Since we can't easily set state in another page via Link without complex state management or URL params, 
-                    // we'll just link to products. If we wanted to filter, we'd use ?category=...
-                  }}
-                  className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white group-hover:bg-primary-red transition-all"
+                  className="flex items-center gap-2 text-white/80 hover:text-white transition-colors group/link"
                 >
-                  <ArrowRight size={20} />
+                  <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">Explore Range</span>
+                  <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </motion.div>
