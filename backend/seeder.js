@@ -6,10 +6,30 @@ const Category = require('./models/Category');
 dotenv.config();
 
 const categories = [
-  { name: 'Tractors', order: 1, description: 'High-performance tractors from Escorts Kubota' },
-  { name: 'Spare Parts', order: 2, description: 'Genuine spare parts for agricultural machinery' },
-  { name: 'Implements', order: 3, description: 'Modern agricultural implements' },
-  { name: 'Trolleys', order: 4, description: 'Durable trolleys for agricultural transport' }
+  { 
+    name: 'Tractors', 
+    order: 1, 
+    description: 'High-performance tractors from Escorts Kubota',
+    image: 'https://images.unsplash.com/photo-1594913785162-e6786b42dea3?auto=format&fit=crop&q=80&w=1200'
+  },
+  { 
+    name: 'Spare Parts', 
+    order: 2, 
+    description: 'Genuine spare parts for agricultural machinery',
+    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=1200'
+  },
+  { 
+    name: 'Implements', 
+    order: 3, 
+    description: 'Modern agricultural implements',
+    image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=1200'
+  },
+  { 
+    name: 'Trolleys', 
+    order: 4, 
+    description: 'Durable trolleys for agricultural transport',
+    image: 'https://images.unsplash.com/photo-1622127202341-318e38870163?auto=format&fit=crop&q=80&w=1200'
+  }
 ];
 
 const seedData = async () => {
