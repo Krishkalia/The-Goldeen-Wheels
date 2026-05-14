@@ -7,6 +7,7 @@ import Trash2 from 'lucide-react/icons/trash-2';
 import ChevronRight from 'lucide-react/icons/chevron-right';
 import FolderTree from 'lucide-react/icons/folder-tree';
 import Eye from 'lucide-react/icons/eye';
+import X from 'lucide-react/icons/x';
 import api from '../../services/api';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import Swal from 'sweetalert2';

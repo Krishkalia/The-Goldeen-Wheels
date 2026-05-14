@@ -20,11 +20,6 @@ const app = express();
 // Trust proxy for Render/Vercel
 app.set('trust proxy', 1);
 
-// Health check route - MUST BE ABOVE ROUTES AND MOST MIDDLEWARE
-app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok', message: 'Heartbeat active' });
-});
-
 // Body parser
 app.use(express.json());
 
@@ -63,6 +58,11 @@ app.use(cors({
   },
   credentials: true
 }));
+
+// Health check route for keep-awake (Must be after CORS)
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'Heartbeat active' });
+});
 
 // Set security headers
 app.use(helmet());

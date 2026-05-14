@@ -8,6 +8,8 @@ import Filter from 'lucide-react/icons/filter';
 import Package from 'lucide-react/icons/package';
 import Eye from 'lucide-react/icons/eye';
 import Check from 'lucide-react/icons/check';
+import Calendar from 'lucide-react/icons/calendar';
+import Tag from 'lucide-react/icons/tag';
 import X from 'lucide-react/icons/x';
 import FileText from 'lucide-react/icons/file-text';
 import Download from 'lucide-react/icons/download';
