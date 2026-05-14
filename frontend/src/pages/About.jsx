@@ -39,7 +39,7 @@ const About = () => {
       <section className="relative py-20 md:py-32 bg-secondary-slate overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img 
-            src="/photos/aboutbg.jpeg" 
+            src="/photos/reduced.jpg" 
             className="w-full h-full object-cover"
             alt="Background"
             decoding="async"
