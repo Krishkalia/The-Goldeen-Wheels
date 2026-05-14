@@ -19,7 +19,12 @@ const EventSchema = new mongoose.Schema({
     required: [true, 'Please add a location']
   },
   description: String,
-  imageUrl: String,
+  images: [
+    {
+      url: { type: String, required: true },
+      public_id: { type: String, required: true }
+    }
+  ],
   status: {
     type: String,
     enum: ['Upcoming', 'Past', 'Cancelled'],

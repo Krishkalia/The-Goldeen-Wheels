@@ -70,7 +70,7 @@ exports.uploadImage = async (req, res, next) => {
   }
 };
 
-// @desc    Upload multiple images
+// @desc    Upload multiple images to Cloudinary (General)
 // @route   POST /api/upload/multiple
 // @access  Private/Admin
 exports.uploadMultiple = async (req, res, next) => {
@@ -79,17 +79,72 @@ exports.uploadMultiple = async (req, res, next) => {
       return res.status(400).json({ success: false, error: 'Please upload files' });
     }
 
-    const data = req.files.map(file => ({
-      publicId: file.filename,
-      url: `/uploads/${file.filename}`
-    }));
+    const uploadPromises = req.files.map(async (file) => {
+      const result = await cloudinary.uploader.upload(file.path, {
+        folder: 'golden_wheels_general',
+        use_filename: true,
+        unique_filename: true
+      });
+
+      // Delete local file after Cloudinary upload
+      if (fs.existsSync(file.path)) {
+        fs.unlinkSync(file.path);
+      }
+
+      return {
+        public_id: result.public_id,
+        url: result.secure_url
+      };
+    });
+
+    const data = await Promise.all(uploadPromises);
 
     res.status(200).json({
       success: true,
       data
     });
   } catch (err) {
-    next(err);
+    console.error('Upload Multiple Error:', err);
+    res.status(500).json({ success: false, error: 'Multiple upload failed' });
+  }
+};
+
+// @desc    Upload event images to Cloudinary
+// @route   POST /api/upload/event
+// @access  Private/Admin
+exports.uploadEventImages = async (req, res, next) => {
+  try {
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ success: false, error: 'Please upload files' });
+    }
+
+    const uploadPromises = req.files.map(async (file) => {
+      const result = await cloudinary.uploader.upload(file.path, {
+        folder: 'golden_wheels_events',
+        use_filename: true,
+        unique_filename: true
+      });
+
+      // Delete local file after Cloudinary upload
+      if (fs.existsSync(file.path)) {
+        fs.unlinkSync(file.path);
+      }
+
+      return {
+        public_id: result.public_id,
+        url: result.secure_url
+      };
+    });
+
+    const data = await Promise.all(uploadPromises);
+
+    res.status(200).json({
+      success: true,
+      data
+    });
+  } catch (err) {
+    console.error('Event Images Upload Error:', err);
+    res.status(500).json({ success: false, error: 'Event images upload failed' });
   }
 };
 
