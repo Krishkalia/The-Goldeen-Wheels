@@ -52,9 +52,10 @@ app.use(cors({
     if (!origin) return callback(null, true);
     
     const isVercel = origin.endsWith('.vercel.app');
+    const isCustomDomain = origin.includes('goldenwheelskmr.com');
     const isLocal = origin.includes('localhost');
     
-    if (isVercel || isLocal || process.env.NODE_ENV === 'development') {
+    if (isVercel || isCustomDomain || isLocal || process.env.NODE_ENV === 'development') {
       callback(null, true);
     } else {
       console.error(`CORS REJECTED Origin: ${origin}`);
