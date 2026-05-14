@@ -56,7 +56,7 @@ const Header = () => {
       </div>
 
       {/* Main Navigation */}
-      <nav className={`transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-2 fixed top-0 left-0 w-full' : 'bg-white py-4 relative'}`}>
+      <nav className={`transition-all duration-300 w-full z-50 ${isScrolled || isOpen ? 'bg-white shadow-md py-2 fixed top-0 left-0' : 'bg-white py-4 relative'}`}>
         <div className="container-custom flex justify-between items-center">
           {/* Logo & Brand */}
           <Link to="/" className="flex items-center gap-4 group">
