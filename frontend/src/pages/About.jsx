@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Target from 'lucide-react/icons/target';
 import Eye from 'lucide-react/icons/eye';
@@ -25,8 +25,13 @@ const About = () => {
     fetchTeam();
   }, []);
 
-  const founders = team.filter(member => member.type === 'Founder');
-  const staff = team.filter(member => member.type === 'Staff');
+  // Memoize team filtering to avoid recalculating on every render
+  const { founders, staff } = useMemo(() => {
+    return {
+      founders: team.filter(member => member.type === 'Founder'),
+      staff: team.filter(member => member.type === 'Staff')
+    };
+  }, [team]);
 
   return (
     <div className="bg-white">
@@ -37,6 +42,8 @@ const About = () => {
             src="/photos/aboutbg.jpeg" 
             className="w-full h-full object-cover"
             alt="Background"
+            decoding="async"
+            loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-secondary-slate via-secondary-slate to-transparent"></div>
         </div>
@@ -62,11 +69,13 @@ const About = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+              <div className="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl bg-gray-100">
                 <img 
                   src="/photos/tractor.avif" 
                   className="w-full h-full object-cover"
                   alt="Our Showroom"
+                  decoding="async"
+                  loading="lazy"
                 />
               </div>
               <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-xl shadow-xl border border-gray-100 hidden md:block">
@@ -160,7 +169,7 @@ const About = () => {
             {/* Founders */}
             {founders.length > 0 && (
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 max-w-7xl mx-auto px-4">
-                {founders.map((founder, idx) => (
+                {founders.map((founder) => (
                   <motion.div
                     key={founder._id}
                     initial={{ opacity: 0, y: 30 }}
@@ -168,8 +177,8 @@ const About = () => {
                     viewport={{ once: true }}
                     className="bg-surface p-6 md:p-8 rounded-3xl flex flex-col sm:flex-row items-center gap-6 md:gap-8 border border-gray-100 hover:shadow-xl transition-all duration-500"
                   >
-                    <div className="w-32 h-32 md:w-44 md:h-44 shrink-0 rounded-2xl overflow-hidden shadow-lg border-2 border-white">
-                      <img src={founder.image.url} alt={founder.name} className="w-full h-full object-cover" />
+                    <div className="w-32 h-32 md:w-44 md:h-44 shrink-0 rounded-2xl overflow-hidden shadow-lg border-2 border-white bg-gray-100">
+                      <img src={founder.image.url} alt={founder.name} className="w-full h-full object-cover" decoding="async" loading="lazy" />
                     </div>
                     <div className="text-center sm:text-left flex-grow">
                       <h3 className="text-lg md:text-xl font-heading font-bold text-secondary-slate mb-1 uppercase tracking-tight">{founder.name}</h3>
@@ -193,8 +202,8 @@ const About = () => {
                     transition={{ delay: idx * 0.1 }}
                     className="bg-white p-6 rounded-2xl text-center border border-gray-50 shadow-sm hover:shadow-lg transition-all group"
                   >
-                    <div className="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-gray-100 group-hover:border-primary-red transition-colors">
-                      <img src={member.image.url} alt={member.name} className="w-full h-full object-cover" />
+                    <div className="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-gray-100 group-hover:border-primary-red transition-colors bg-gray-100">
+                      <img src={member.image.url} alt={member.name} className="w-full h-full object-cover" decoding="async" loading="lazy" />
                     </div>
                     <h4 className="font-heading font-bold text-secondary-slate text-sm uppercase tracking-tight">{member.name}</h4>
                     <p className="text-gray-400 text-[10px] uppercase font-bold tracking-widest mt-1">{member.role}</p>
