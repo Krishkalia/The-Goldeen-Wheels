@@ -28,7 +28,7 @@ const slides = [
     title: "Your Trusted Partner in Agriculture",
     subtitle: "Genuine Spare Parts & Expert Service",
     description: "We stock a comprehensive range of genuine Escorts Kubota parts to ensure your machinery stays in peak condition.",
-    image: "/photos/aboutbg.jpeg",
+    image: "/photos/reduced.jpg",
     cta: "Browse Parts",
     link: "/products"
   },
