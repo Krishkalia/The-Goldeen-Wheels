@@ -265,7 +265,7 @@ const AdminTeam = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 1, y: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="relative w-full h-full lg:h-auto lg:max-w-2xl bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+              className="relative w-full h-full lg:h-auto lg:max-h-[90vh] lg:max-w-2xl bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
               <div className="p-4 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-20">
                 <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">
