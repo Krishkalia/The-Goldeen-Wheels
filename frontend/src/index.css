@@ -35,8 +35,11 @@
 }
 
 @layer base {
-  body {
-    @apply font-body bg-white text-secondary-slate;
+  html, body {
+    @apply font-body bg-white text-secondary-slate overflow-x-hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
   
   h1, h2, h3, h4, h5, h6 {
