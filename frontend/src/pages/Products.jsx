@@ -100,41 +100,29 @@ const Products = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-secondary-slate via-secondary-slate/80 to-transparent"></div>
         </div>
         
-        <div className="container-custom relative z-10">
-          <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-accent-teal mb-6">
+        <div className="container-custom relative z-10 flex flex-col items-center text-center">
+          <nav className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-accent-teal mb-6 md:mb-10">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight size={10} />
-            <button 
-              onClick={() => {setActiveSection(null); setSubCategoryFilter('All');}}
-              className={`hover:text-white transition-colors ${!activeSection ? 'text-white' : 'text-gray-400'}`}
-            >
-              Our Catalog
-            </button>
-            {activeSection && (
-              <>
-                <ChevronRight size={10} />
-                <span className="text-white">{activeSection}</span>
-              </>
-            )}
-          </div>
+            <ChevronRight size={12} />
+            <span className="text-white/40">Our Catalog</span>
+          </nav>
           
           <motion.h1 
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            className="text-3xl md:text-6xl font-heading font-bold text-white uppercase tracking-tight"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-7xl font-heading font-black text-white uppercase tracking-tighter"
           >
             {!activeSection ? 'Our Products' : activeSection}
           </motion.h1>
           <div className="w-12 md:w-20 h-1 md:h-1.5 bg-primary-red mt-6 md:mt-8"></div>
+
+          {/* Integrated Authorized Badges */}
+          <div className="mt-12 md:mt-16 bg-white/5 backdrop-blur-sm p-6 md:p-8 rounded-3xl border border-white/10 max-w-5xl w-full">
+            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6 text-center">Our Official Partnerships</p>
+            <AuthorizedBadges isHero={true} />
+          </div>
         </div>
       </section>
-
-      {/* Authorized Badges Section - Only show when Tractors category is active */}
-      {activeSection === 'Tractors' && (
-        <section className="bg-gray-50/50 py-10 border-b border-gray-100">
-          <AuthorizedBadges />
-        </section>
-      )}
 
       {!activeSection ? (
         /* Selection Section */
@@ -199,7 +187,7 @@ const Products = () => {
         </>
       ) : (
         /* Detailed Catalog Section */
-        <section className="section">
+        <section id="products-display" className="section">
         <div className="container-custom">
           <div className="flex flex-col lg:flex-row gap-12">
             
