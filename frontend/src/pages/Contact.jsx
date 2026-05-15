@@ -219,14 +219,14 @@ const Contact = () => {
                 {/* Global Contact Bar */}
                 <div className="flex flex-col gap-3 sm:gap-4 pt-6 border-t border-gray-50">
                   <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                    <a href="mailto:goldenwheelskmr@gmail.com" className="p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors flex flex-col items-center justify-center text-center">
+                    <a href="mailto:Admin.golden@gmail.com" className="p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors flex flex-col items-center justify-center text-center">
                       <Mail size={20} className="text-primary-red mb-1 sm:mb-2" />
                       <p className="text-secondary-slate font-bold mb-0.5 text-[10px] sm:text-sm">Email</p>
-                      <p className="text-gray-500 text-[8px] sm:text-xs truncate max-w-full">goldenwheelskmr@gmail.com</p>
+                      <p className="text-gray-500 text-[8px] sm:text-xs truncate max-w-full">Admin.golden@gmail.com</p>
                     </a>
                     <a href="tel:+917006108083" className="p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors flex flex-col items-center justify-center text-center">
                       <Phone size={20} className="text-primary-red mb-1 sm:mb-2" />
-                      <p className="text-secondary-slate font-bold mb-0.5 text-[10px] sm:text-sm">Call</p>
+                      <p className="text-secondary-slate font-bold mb-0.5 text-[10px] sm:text-sm">Call Us</p>
                       <p className="text-gray-500 text-[8px] sm:text-xs">+91 70061 08083</p>
                     </a>
                   </div>

@@ -49,7 +49,7 @@ const Header = () => {
             </div>
             <div className="flex items-center gap-2">
               <Mail size={14} />
-              <span>goldenwheelskmr@gmail.com</span>
+              <span>Admin.golden@gmail.com</span>
             </div>
           </div>
         </div>
