@@ -144,7 +144,7 @@ const Products = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+              <div className="grid grid-cols-2 md:grid-cols-2 gap-4 md:gap-8 lg:gap-12">
                 {categories.map((category, index) => (
                   <motion.div 
                     key={category._id}
@@ -152,7 +152,7 @@ const Products = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
                     onClick={() => setActiveSection(category.name)}
-                    className="group relative h-[450px] md:h-[500px] rounded-[2.5rem] overflow-hidden cursor-pointer shadow-2xl bg-secondary-slate"
+                    className="group relative h-[250px] sm:h-[450px] md:h-[500px] rounded-2xl sm:rounded-[2.5rem] overflow-hidden cursor-pointer shadow-2xl bg-secondary-slate"
                   >
                     <img 
                       src={category.image || "https://images.unsplash.com/photo-1594488311317-0238e833633d?q=80&w=800&auto=format&fit=crop"} 
@@ -164,19 +164,19 @@ const Products = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary-black/90 via-secondary-black/20 to-transparent transition-opacity duration-500 group-hover:opacity-0"></div>
                     
                     {/* Hover Content */}
-                    <div className="absolute inset-0 flex flex-col justify-center items-center p-8 md:p-12 text-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-10 group-hover:translate-y-0">
-                      <p className="text-white text-base md:text-xl font-medium leading-relaxed mb-6 md:mb-8 max-w-xs">
+                    <div className="absolute inset-0 flex flex-col justify-center items-center p-4 sm:p-8 md:p-12 text-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-10 group-hover:translate-y-0">
+                      <p className="text-white text-xs sm:text-base md:text-xl font-medium leading-relaxed mb-4 sm:mb-6 md:mb-8 max-w-xs">
                         {categoryDetails[category.name] || 'Discover our premium range of products in this category.'}
                       </p>
-                      <div className="w-10 md:w-12 h-1 bg-primary-red mb-6 md:mb-8"></div>
-                      <span className="bg-white text-secondary-slate px-6 md:px-8 py-2 md:py-3 rounded-full font-bold uppercase tracking-widest text-[10px] md:text-xs hover:bg-primary-red hover:text-white transition-all">
+                      <div className="w-8 sm:w-10 md:w-12 h-0.5 sm:h-1 bg-primary-red mb-4 sm:mb-6 md:mb-8"></div>
+                      <span className="bg-white text-secondary-slate px-4 sm:px-6 md:px-8 py-1.5 sm:py-2 md:py-3 rounded-full font-bold uppercase tracking-widest text-[8px] sm:text-[10px] md:text-xs hover:bg-primary-red hover:text-white transition-all">
                         Browse Catalog
                       </span>
                     </div>
 
                     {/* Bottom Label (Visible when not hovered) */}
-                    <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 group-hover:opacity-0 transition-opacity duration-300">
-                      <h2 className="text-2xl md:text-4xl font-heading font-bold text-white mb-2 md:mb-3 uppercase tracking-tighter">{category.name}</h2>
+                    <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-10 md:left-10 group-hover:opacity-0 transition-opacity duration-300">
+                      <h2 className="text-lg sm:text-2xl md:text-4xl font-heading font-bold text-white mb-1 sm:mb-2 md:mb-3 uppercase tracking-tighter">{category.name}</h2>
                       <div className="flex items-center gap-2 text-accent-teal">
                         <span className="text-[10px] font-black uppercase tracking-widest">Explore Range</span>
                         <ChevronRight size={14} />
