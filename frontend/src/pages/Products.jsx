@@ -129,10 +129,12 @@ const Products = () => {
         </div>
       </section>
 
-      {/* Authorized Badges Section - Moved to top for prominence */}
-      <section className="bg-gray-50/50 py-10 border-b border-gray-100">
-        <AuthorizedBadges />
-      </section>
+      {/* Authorized Badges Section - Only show when Tractors category is active */}
+      {activeSection === 'Tractors' && (
+        <section className="bg-gray-50/50 py-10 border-b border-gray-100">
+          <AuthorizedBadges />
+        </section>
+      )}
 
       {!activeSection ? (
         /* Selection Section */
