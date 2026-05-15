@@ -18,7 +18,7 @@ const AuthorizedBadges = () => {
   return (
     <div className="bg-surface-variant/20 py-10 border-y border-gray-100 relative overflow-hidden">
       <div className="container-custom relative z-10">
-        <div className="flex flex-wrap justify-center items-center gap-16 md:gap-56">
+        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-32 max-w-6xl mx-auto">
           {/* Escorts Kubota */}
           <motion.div 
             whileHover={{ y: -5 }}
