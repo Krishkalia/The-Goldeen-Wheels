@@ -12,6 +12,11 @@ const Events = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [expandedEvents, setExpandedEvents] = useState({});
+
+  const toggleExpand = (id) => {
+    setExpandedEvents(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   React.useEffect(() => {
     const fetchEvents = async () => {
@@ -131,11 +136,18 @@ const Events = () => {
                       <span className="text-sm md:text-base">{event.location}</span>
                     </div>
                     
-                    <div className="prose prose-sm text-gray-500 leading-relaxed mb-10 max-w-none">
-                      {event.description.split('\n').map((line, i) => (
-                        <p key={i}>{line}</p>
-                      ))}
+                    <div className={`prose prose-sm text-gray-500 leading-relaxed ${!expandedEvents[event._id] ? 'line-clamp-2' : ''} max-w-none transition-all duration-300`}>
+                      {event.description}
                     </div>
+                    {event.description && event.description.length > 100 && (
+                      <button 
+                        onClick={() => toggleExpand(event._id)}
+                        className="text-primary-red font-bold text-xs uppercase tracking-widest mt-4 hover:text-secondary-black transition-colors"
+                      >
+                        {expandedEvents[event._id] ? 'Read Less' : 'Read More...'}
+                      </button>
+                    )}
+                    <div className="mb-10"></div>
                   </div>
 
                   <div className="flex flex-wrap gap-6 pt-8 border-t border-gray-50">
