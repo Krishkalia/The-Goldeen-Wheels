@@ -32,7 +32,7 @@ const CategoryCards = () => {
           <h2 className="text-3xl md:text-5xl font-heading font-bold text-secondary-slate">Browse by Category</h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {categories.map((category, index) => (
             <motion.div
               key={category._id}
@@ -41,7 +41,7 @@ const CategoryCards = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -10, scale: 1.02 }}
-              className="group relative h-[220px] md:h-[350px] rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-all duration-500"
+              className="group relative h-[180px] sm:h-[220px] md:h-[350px] rounded-2xl overflow-hidden shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-all duration-500"
             >
               <img 
                 src={category.image || 'https://images.unsplash.com/photo-1594488311317-0238e833633d?q=80&w=600&auto=format&fit=crop'} 
@@ -49,8 +49,8 @@ const CategoryCards = () => {
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-secondary-black/90 via-secondary-black/20 to-transparent"></div>
-              <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
-                <h3 className="text-lg md:text-xl font-heading font-bold text-white mb-2 md:mb-4 uppercase tracking-wider">{category.name}</h3>
+              <div className="absolute inset-0 p-4 sm:p-6 md:p-8 flex flex-col justify-end">
+                <h3 className="text-sm sm:text-lg md:text-xl font-heading font-bold text-white mb-1 md:mb-4 uppercase tracking-wider line-clamp-1">{category.name}</h3>
                 <Link 
                   to={`/products`} 
                   className="flex items-center gap-2 text-white/80 hover:text-white transition-colors group/link"

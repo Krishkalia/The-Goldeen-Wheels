@@ -123,10 +123,15 @@ const Products = () => {
             animate={{ y: 0, opacity: 1 }}
             className="text-3xl md:text-6xl font-heading font-bold text-white uppercase tracking-tight"
           >
-            {!activeSection ? 'Tractors & Spare Parts' : activeSection}
+            {!activeSection ? 'Our Products' : activeSection}
           </motion.h1>
           <div className="w-12 md:w-20 h-1 md:h-1.5 bg-primary-red mt-6 md:mt-8"></div>
         </div>
+      </section>
+
+      {/* Authorized Badges Section - Moved to top for prominence */}
+      <section className="bg-gray-50/50 py-10 border-b border-gray-100">
+        <AuthorizedBadges />
       </section>
 
       {!activeSection ? (
@@ -188,15 +193,7 @@ const Products = () => {
             </div>
           </section>
           
-          {/* Partner Showcase Added Here */}
-          <section className="bg-gray-50/50">
-            <div className="container-custom pt-20">
-               <div className="text-center mb-12">
-                  <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400">Our Power Partners</h2>
-               </div>
-            </div>
-            <AuthorizedBadges />
-          </section>
+          {/* Partner Showcase removed from here as it is now at the top */}
         </>
       ) : (
         /* Detailed Catalog Section */

@@ -18,49 +18,43 @@ const AuthorizedBadges = () => {
   return (
     <div className="bg-surface-variant/20 py-10 border-y border-gray-100 relative overflow-hidden">
       <div className="container-custom relative z-10">
-        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-32 max-w-6xl mx-auto">
+        <div className="grid grid-cols-3 md:flex md:flex-wrap justify-center items-center gap-2 sm:gap-12 md:gap-32 max-w-6xl mx-auto">
           {/* Escorts Kubota */}
           <motion.div 
             whileHover={{ y: -5 }}
             onClick={() => handleBrandClick('Escorts Kubota')}
-            className="flex flex-col items-center gap-3 group cursor-pointer"
+            className="flex flex-col items-center gap-1.5 sm:gap-3 group cursor-pointer"
           >
-            <div className="h-16 flex items-center justify-center px-6 rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50">
-              <img 
-                src="https://www.escorts.co.in/images/logos/escorts-kubota-logo.png" 
-                alt="Escorts Kubota" 
-                className="h-10 object-contain group-hover:scale-110 transition-transform duration-500"
-                onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
-              />
+            <div className="h-10 sm:h-16 flex items-center justify-center px-2 sm:px-6 rounded-lg sm:rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50">
               <div className="flex flex-col items-center">
-                 <span className="text-xl font-heading font-black text-secondary-slate">ESCORTS <span className="text-primary-red">KUBOTA</span></span>
+                 <span className="text-[7px] sm:text-xl font-heading font-black text-secondary-slate whitespace-nowrap">ESCORTS <span className="text-primary-red">KUBOTA</span></span>
               </div>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.5em] font-black text-secondary-slate/60 group-hover:text-primary-red transition-colors">Authorized Dealer</span>
+            <span className="text-[5px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.5em] font-black text-secondary-slate/60 group-hover:text-primary-red transition-colors text-center">Authorized Dealer</span>
           </motion.div>
 
           {/* Powertrac */}
           <motion.div 
             whileHover={{ y: -5 }}
             onClick={() => handleBrandClick('Powertrac')}
-            className="flex flex-col items-center gap-3 group cursor-pointer"
+            className="flex flex-col items-center gap-1.5 sm:gap-3 group cursor-pointer"
           >
-            <div className="h-16 flex items-center justify-center px-8 rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50">
-              <span className="text-3xl font-heading font-black text-secondary-slate group-hover:text-primary-red transition-all duration-300 tracking-tighter">POWERTRAC</span>
+            <div className="h-10 sm:h-16 flex items-center justify-center px-2 sm:px-8 rounded-lg sm:rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50">
+              <span className="text-[8px] sm:text-3xl font-heading font-black text-secondary-slate group-hover:text-primary-red transition-all duration-300 tracking-tighter">POWERTRAC</span>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.5em] font-black text-secondary-slate/60 group-hover:text-primary-red transition-colors">Premium Partner</span>
+            <span className="text-[5px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.5em] font-black text-secondary-slate/60 group-hover:text-primary-red transition-colors text-center">Premium Partner</span>
           </motion.div>
 
           {/* Digitrac */}
           <motion.div 
             whileHover={{ y: -5 }}
             onClick={() => handleBrandClick('Digitrac')}
-            className="flex flex-col items-center gap-3 group cursor-pointer"
+            className="flex flex-col items-center gap-1.5 sm:gap-3 group cursor-pointer"
           >
-            <div className="h-16 flex items-center justify-center px-8 rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-accent-teal/10 transition-all duration-500 border border-gray-50">
-              <span className="text-3xl font-heading font-black text-secondary-slate group-hover:text-accent-teal transition-all duration-300 tracking-tighter">DIGITRAC</span>
+            <div className="h-10 sm:h-16 flex items-center justify-center px-2 sm:px-8 rounded-lg sm:rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-accent-teal/10 transition-all duration-500 border border-gray-50">
+              <span className="text-[8px] sm:text-3xl font-heading font-black text-secondary-slate group-hover:text-accent-teal transition-all duration-300 tracking-tighter">DIGITRAC</span>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.5em] font-black text-secondary-slate/60 group-hover:text-accent-teal transition-colors">Authorized Partner</span>
+            <span className="text-[5px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.5em] font-black text-secondary-slate/60 group-hover:text-accent-teal transition-colors text-center">Authorized Partner</span>
           </motion.div>
         </div>
       </div>

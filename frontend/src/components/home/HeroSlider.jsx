@@ -57,7 +57,7 @@ const HeroSlider = () => {
   const prevSlide = () => setCurrent(current === 0 ? slides.length - 1 : current - 1);
 
   return (
-    <section className="relative h-[70vh] md:h-[90vh] overflow-hidden bg-secondary-black">
+    <section className="relative h-[55vh] md:h-[90vh] overflow-hidden bg-secondary-black">
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
@@ -69,10 +69,10 @@ const HeroSlider = () => {
         >
           {/* Background Image with Overlay */}
           <div 
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] scale-110"
+            className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] md:scale-110"
             style={{ backgroundImage: `url(${slides[current].image})` }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-secondary-black/80 via-secondary-black/40 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-secondary-black/90 md:from-secondary-black/80 via-secondary-black/40 to-transparent"></div>
           </div>
 
           {/* Content */}

@@ -24,7 +24,7 @@ const Header = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Tractors & Spare Parts', path: '/products' },
+    { name: 'Our Products', path: '/products' },
     { name: 'About us', path: '/about' },
     { name: 'Events', path: '/events' },
     { name: 'Gallery', path: '/gallery' },

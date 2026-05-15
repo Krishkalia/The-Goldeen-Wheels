@@ -44,7 +44,7 @@ const Footer = () => {
             <h4 className="text-lg font-heading font-bold mb-6">Quick Links</h4>
             <ul className="flex flex-col gap-4 text-gray-400 text-sm">
               <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link to="/products" className="hover:text-white transition-colors">Tractors & Parts</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">Our Products</Link></li>
               <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
               <li><Link to="/admin" className="hover:text-white transition-colors font-bold text-accent-teal">Admin Login</Link></li>
