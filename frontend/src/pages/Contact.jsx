@@ -69,7 +69,7 @@ const Contact = () => {
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="bg-white border border-gray-100 p-8 md:p-12 rounded-xl shadow-lg"
+              className="order-2 lg:order-1 bg-white border border-gray-100 p-8 md:p-12 rounded-xl shadow-lg"
             >
               <h2 className="text-2xl font-heading font-bold text-secondary-slate mb-8">Send us a message</h2>
               <form className="space-y-6" onSubmit={handleSubmit}>
@@ -158,7 +158,7 @@ const Contact = () => {
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="space-y-12"
+              className="order-1 lg:order-2 space-y-12"
             >
               <div className="space-y-12">
                 <div>
