@@ -24,6 +24,7 @@ import Login from './admin/pages/Login';
 
 import { Toaster } from 'react-hot-toast';
 import api from './services/api';
+import ScrollToTop from './components/common/ScrollToTop';
 
 function App() {
   // Keep-alive: Ping backend on load to wake up Render free tier
@@ -41,6 +42,7 @@ function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <Toaster position="top-center" reverseOrder={false} />
       <div className="flex flex-col min-h-screen overflow-x-hidden">
         <Routes>
