@@ -42,7 +42,7 @@ function App() {
   return (
     <Router>
       <Toaster position="top-center" reverseOrder={false} />
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen overflow-x-hidden">
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<><Header /><main className="flex-grow"><Home /></main><Footer /></>} />
