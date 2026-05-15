@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin
 
-Sitemap: https://thegoldenwheels.com/sitemap.xml
+Sitemap: https://goldenwheelskmr.com/sitemap.xml
