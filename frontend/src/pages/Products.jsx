@@ -296,7 +296,7 @@ const Products = () => {
               {/* Product Grid */}
               <motion.div 
                 layout
-                className={`grid gap-10 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}
+                className={`grid gap-4 md:gap-10 ${viewMode === 'grid' ? 'grid-cols-2 md:grid-cols-2' : 'grid-cols-1'}`}
               >
                 <AnimatePresence>
                   {filteredProducts.map(product => (
@@ -326,19 +326,19 @@ const Products = () => {
                       </div>
 
                       {/* Info */}
-                      <div className={`p-10 ${viewMode === 'list' ? 'flex flex-col justify-center' : ''}`}>
-                        <span className="text-accent-teal text-xs font-bold uppercase tracking-[0.2em] mb-4 block">{product.subcategory}</span>
-                        <h3 className="text-3xl font-heading font-bold mb-8 group-hover:text-primary-red transition-colors leading-tight">
+                      <div className={`p-4 sm:p-10 ${viewMode === 'list' ? 'flex flex-col justify-center' : ''}`}>
+                        <span className="text-accent-teal text-[8px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-2 sm:mb-4 block">{product.subcategory}</span>
+                        <h3 className="text-sm sm:text-3xl font-heading font-bold mb-4 sm:mb-8 group-hover:text-primary-red transition-colors leading-tight line-clamp-2">
                           {product.name}
                         </h3>
-                        <div className="flex justify-between items-center mt-auto pt-8 border-t border-gray-100">
-                          <span className="text-xs font-black uppercase tracking-widest text-gray-400">Inquire for Details</span>
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-auto pt-4 sm:pt-8 border-t border-gray-100 gap-3">
+                          <span className="text-[8px] sm:text-xs font-black uppercase tracking-widest text-gray-400">Inquire for Details</span>
                           <Link 
                             to={`/products/${product._id}`}
-                            className="bg-gray-50 px-6 py-4 rounded-2xl text-secondary-slate hover:bg-primary-red hover:text-white transition-all shadow-sm flex items-center gap-3 group/btn"
+                            className="w-full sm:w-auto bg-gray-50 px-3 sm:px-6 py-2 sm:py-4 rounded-lg sm:rounded-2xl text-secondary-slate hover:bg-primary-red hover:text-white transition-all shadow-sm flex items-center justify-center gap-2 sm:gap-3 group/btn"
                           >
-                            <span className="text-xs font-bold uppercase tracking-widest">See Details</span>
-                            <ArrowRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
+                            <span className="text-[8px] sm:text-xs font-bold uppercase tracking-widest">See Details</span>
+                            <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform sm:w-5 sm:h-5" />
                           </Link>
                         </div>
                       </div>

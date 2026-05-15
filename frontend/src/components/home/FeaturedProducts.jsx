@@ -41,7 +41,7 @@ const FeaturedProducts = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {products.map((product, index) => (
             <motion.div
               key={product._id}
@@ -72,15 +72,15 @@ const FeaturedProducts = () => {
               </div>
 
               {/* Content */}
-              <div className="p-8">
-                <div className="flex justify-between items-start mb-4">
-                  <span className="text-accent-teal text-[10px] font-bold uppercase tracking-[0.2em]">{product.category}</span>
-                  <div className="flex items-center gap-1.5 text-accent-gold">
-                    <Star size={14} fill="currentColor" />
-                    <span className="text-xs font-black text-secondary-slate">{product.rating}</span>
+              <div className="p-4 sm:p-8">
+                <div className="flex justify-between items-start mb-2 sm:mb-4">
+                  <span className="text-accent-teal text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.2em]">{product.category}</span>
+                  <div className="flex items-center gap-1 sm:gap-1.5 text-accent-gold">
+                    <Star size={10} fill="currentColor" className="sm:w-3.5 sm:h-3.5" />
+                    <span className="text-[10px] sm:text-xs font-black text-secondary-slate">{product.rating}</span>
                   </div>
                 </div>
-                <h3 className="text-2xl font-heading font-bold mb-6 group-hover:text-primary-red transition-colors leading-tight">
+                <h3 className="text-sm sm:text-2xl font-heading font-bold mb-3 sm:mb-6 group-hover:text-primary-red transition-colors leading-tight line-clamp-2">
                   {product.name}
                 </h3>
                 
@@ -98,13 +98,13 @@ const FeaturedProducts = () => {
                   )}
                 </div>
 
-                <div className="flex justify-between items-center pt-6 border-t border-gray-50">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Request Quotation</span>
+                <div className="flex justify-between items-center pt-3 sm:pt-6 border-t border-gray-50">
+                  <span className="text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-gray-400">Request Quotation</span>
                   <Link 
                     to={`/products/${product._id}`}
-                    className="bg-gray-50 p-3 rounded-xl text-secondary-slate hover:bg-primary-red hover:text-white transition-all shadow-sm"
+                    className="bg-gray-50 p-2 sm:p-3 rounded-lg sm:rounded-xl text-secondary-slate hover:bg-primary-red hover:text-white transition-all shadow-sm"
                   >
-                    <ArrowRight size={22} />
+                    <ArrowRight size={16} className="sm:w-5 sm:h-5" />
                   </Link>
                 </div>
               </div>
