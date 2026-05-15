@@ -57,7 +57,7 @@ const HeroSlider = () => {
   const prevSlide = () => setCurrent(current === 0 ? slides.length - 1 : current - 1);
 
   return (
-    <section className="relative h-[45vh] md:h-[70vh] overflow-hidden bg-secondary-black">
+    <section className="relative h-[45vh] md:h-[65vh] overflow-hidden bg-secondary-black">
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
