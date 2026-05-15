@@ -18,7 +18,11 @@ const GallerySchema = new mongoose.Schema({
       }
     }
   ],
-  category: String,
+  category: {
+    type: String,
+    enum: ['Tractors', 'Spare Parts', 'Field Work', 'Showroom', 'Service', 'Team', 'Delivery'],
+    default: 'Showroom'
+  },
   featured: {
     type: Boolean,
     default: false

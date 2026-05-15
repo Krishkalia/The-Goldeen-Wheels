@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Plus from 'lucide-react/icons/plus';
 import Trash2 from 'lucide-react/icons/trash-2';
+import Edit2 from 'lucide-react/icons/edit-2';
 import ImageIcon from 'lucide-react/icons/image';
 import X from 'lucide-react/icons/x';
 import api from '../../services/api';
@@ -17,8 +18,11 @@ const AdminGallery = () => {
   const [formData, setFormData] = useState({
     title: '',
     images: [],
-    category: 'General'
+    category: 'Showroom'
   });
+  const [editingId, setEditingId] = useState(null);
+
+  const categories = ['Tractors', 'Spare Parts', 'Field Work', 'Showroom', 'Service', 'Team', 'Delivery'];
 
   const fetchGallery = async () => {
     setLoading(true);
@@ -64,15 +68,37 @@ const AdminGallery = () => {
     if (formData.images.length === 0) return alert("Please upload an image first");
 
     try {
-      await api.post('/gallery', formData);
+      if (editingId) {
+        await api.put(`/gallery/${editingId}`, formData);
+        toast.success('Image updated successfully');
+      } else {
+        await api.post('/gallery', formData);
+        toast.success('Image added to gallery');
+      }
       setIsModalOpen(false);
-      setFormData({ title: '', images: [], category: 'General' });
+      setEditingId(null);
+      setFormData({ title: '', images: [], category: 'Showroom' });
       fetchGallery();
-      toast.success('Image added to gallery');
     } catch (err) {
       console.error("Error saving gallery item:", err);
-      toast.error('Failed to save image');
+      toast.error(editingId ? 'Failed to update image' : 'Failed to save image');
     }
+  };
+
+  const handleEdit = (item) => {
+    setEditingId(item._id);
+    setFormData({
+      title: item.title,
+      images: item.images || [],
+      category: item.category || 'Showroom'
+    });
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setEditingId(null);
+    setFormData({ title: '', images: [], category: 'Showroom' });
   };
 
   const handleDelete = async (id) => {
@@ -127,21 +153,38 @@ const AdminGallery = () => {
             <img src={img.images?.[0]?.url || img.imageUrl} alt={img.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
             <div className="absolute inset-0 bg-secondary-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
               <p className="text-white font-bold text-sm mb-3 truncate">{img.title}</p>
-              <button 
-                onClick={() => handleDelete(img._id)}
-                className="w-full bg-red-500 text-white py-2.5 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-red-600 transition-colors text-xs"
-              >
-                <Trash2 size={14} />
-                Delete Image
-              </button>
+              <div className="flex gap-2">
+                <button 
+                  onClick={() => handleEdit(img)}
+                  className="flex-1 bg-accent-teal text-white py-2.5 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-teal-600 transition-colors text-xs"
+                >
+                  <Edit2 size={14} />
+                  Edit
+                </button>
+                <button 
+                  onClick={() => handleDelete(img._id)}
+                  className="flex-1 bg-red-500 text-white py-2.5 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-red-600 transition-colors text-xs"
+                >
+                  <Trash2 size={14} />
+                  Delete
+                </button>
+              </div>
             </div>
             {/* Mobile Action (Visible without hover) */}
-            <button 
-              onClick={() => handleDelete(img._id)}
-              className="absolute top-2 right-2 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg sm:hidden"
-            >
-              <Trash2 size={14} />
-            </button>
+            <div className="absolute top-2 right-2 flex flex-col gap-2 sm:hidden">
+              <button 
+                onClick={() => handleEdit(img)}
+                className="w-8 h-8 bg-accent-teal text-white rounded-full flex items-center justify-center shadow-lg"
+              >
+                <Edit2 size={14} />
+              </button>
+              <button 
+                onClick={() => handleDelete(img._id)}
+                className="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg"
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
           </motion.div>
         ))}
       </div>
@@ -164,8 +207,10 @@ const AdminGallery = () => {
               className="relative w-full h-full lg:h-auto lg:max-h-[90vh] lg:max-w-lg bg-white lg:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
               <div className="p-4 md:p-8 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-10">
-                <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">Add Gallery Image</h3>
-                <button onClick={() => setIsModalOpen(false)} className="p-2 text-gray-400 hover:text-primary-red transition-colors">
+                <h3 className="text-lg md:text-2xl font-heading font-bold text-secondary-slate uppercase tracking-tight">
+                  {editingId ? 'Edit Gallery Image' : 'Add Gallery Image'}
+                </h3>
+                <button onClick={handleCloseModal} className="p-2 text-gray-400 hover:text-primary-red transition-colors">
                   <X size={24} />
                 </button>
               </div>
@@ -182,6 +227,19 @@ const AdminGallery = () => {
                       className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm" 
                       placeholder="e.g. Store Interior" 
                     />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Category</label>
+                    <select 
+                      value={formData.category}
+                      onChange={(e) => setFormData({...formData, category: e.target.value})}
+                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-lg focus:ring-1 focus:ring-accent-teal outline-none text-sm"
+                    >
+                      {categories.map(cat => (
+                        <option key={cat} value={cat}>{cat}</option>
+                      ))}
+                    </select>
                   </div>
 
                   <div className="space-y-4">
@@ -209,13 +267,13 @@ const AdminGallery = () => {
                 </div>
 
                 <div className="p-4 md:p-8 bg-gray-50 flex gap-3 sticky bottom-0 z-10 border-t border-gray-100">
-                  <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 lg:flex-none px-6 py-3 font-bold text-gray-500 hover:text-secondary-slate text-sm transition-colors">Cancel</button>
+                  <button type="button" onClick={handleCloseModal} className="flex-1 lg:flex-none px-6 py-3 font-bold text-gray-500 hover:text-secondary-slate text-sm transition-colors">Cancel</button>
                   <button 
                     type="submit" 
                     disabled={uploading || formData.images.length === 0}
                     className="flex-[2] lg:flex-none bg-primary-red text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-red-500/20 active:scale-95 transition-all disabled:opacity-50 text-sm"
                   >
-                    Publish Image
+                    {editingId ? 'Update Image' : 'Publish Image'}
                   </button>
                 </div>
               </form>

@@ -7,7 +7,7 @@ import Grid from 'lucide-react/icons/grid';
 import ListIcon from 'lucide-react/icons/list';
 import ChevronRight from 'lucide-react/icons/chevron-right';
 import ArrowRight from 'lucide-react/icons/arrow-right';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import api from '../services/api';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 
@@ -23,14 +23,26 @@ const categoryDetails = {
 };
 
 const Products = () => {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeSection, setActiveSection] = useState(null);
+  const [activeSection, setActiveSection] = useState(searchParams.get('category') || null);
   const [viewMode, setViewMode] = useState('grid');
-  const [search, setSearch] = useState('');
-  const [subCategoryFilter, setSubCategoryFilter] = useState('All');
+  const [search, setSearch] = useState(searchParams.get('search') || '');
+  const [subCategoryFilter, setSubCategoryFilter] = useState(searchParams.get('brand') || 'All');
   const [showFilters, setShowFilters] = useState(false);
+
+  // Update filters when search params change (e.g. clicking badges while on products page)
+  useEffect(() => {
+    const category = searchParams.get('category');
+    const brand = searchParams.get('brand');
+    const searchQuery = searchParams.get('search');
+    
+    if (category) setActiveSection(category);
+    if (brand) setSubCategoryFilter(brand);
+    if (searchQuery) setSearch(searchQuery);
+  }, [searchParams]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -51,9 +63,18 @@ const Products = () => {
   }, []);
 
   const filteredProducts = products.filter(product => {
-    const matchesSection = !activeSection || product.category === activeSection;
-    const matchesSearch = product.name.toLowerCase().includes(search.toLowerCase());
-    const matchesSubCategory = subCategoryFilter === 'All' || product.subcategory === subCategoryFilter;
+    // If activeSection is "Tractors", also match if category is "Escorts Kubota" or similar
+    const matchesSection = !activeSection || 
+      product.category === activeSection || 
+      (activeSection === 'Tractors' && (product.category?.toLowerCase().includes('tractor') || product.category?.toLowerCase().includes('escort')));
+    
+    const matchesSearch = product.name.toLowerCase().includes(search.toLowerCase()) || 
+                          product.subcategory?.toLowerCase().includes(search.toLowerCase());
+                          
+    const matchesSubCategory = subCategoryFilter === 'All' || 
+      (product.subcategory && product.subcategory.toLowerCase().includes(subCategoryFilter.toLowerCase())) ||
+      (product.category && product.category.toLowerCase().includes(subCategoryFilter.toLowerCase()));
+
     return matchesSection && matchesSearch && matchesSubCategory;
   });
 

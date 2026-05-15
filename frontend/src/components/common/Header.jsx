@@ -62,9 +62,9 @@ const Header = () => {
             {/* Logo & Brand */}
             <Link to="/" className="flex items-center gap-4 group">
               <img src={logo} alt="TGW Logo" className={`${isScrolled ? 'h-12' : 'h-16 md:h-20'} w-auto transition-all duration-300 group-hover:scale-110`} />
-              <div className="flex flex-col">
-                <span className={`font-heading font-bold text-primary-red leading-none transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>The Golden</span>
-                <span className={`font-heading font-bold text-secondary-slate leading-none transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>Wheels</span>
+              <div className={`flex items-center gap-2 font-heading font-bold transition-all ${isScrolled ? 'text-lg' : 'text-xl md:text-2xl'}`}>
+                <span className="text-primary-red">The Golden</span>
+                <span className="text-secondary-slate">Wheels</span>
               </div>
             </Link>
 

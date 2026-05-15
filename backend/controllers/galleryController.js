@@ -38,3 +38,20 @@ exports.deleteGalleryItem = async (req, res, next) => {
     next(err);
   }
 };
+// @desc    Update gallery item
+// @route   PUT /api/gallery/:id
+// @access  Private/Admin
+exports.updateGalleryItem = async (req, res, next) => {
+  try {
+    const item = await Gallery.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true
+    });
+    if (!item) {
+      return res.status(404).json({ success: false, error: 'Gallery item not found' });
+    }
+    res.status(200).json({ success: true, data: item });
+  } catch (err) {
+    next(err);
+  }
+};

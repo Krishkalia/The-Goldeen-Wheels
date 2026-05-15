@@ -50,11 +50,11 @@ app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
-    
+
     const isVercel = origin.endsWith('.vercel.app');
     const isCustomDomain = origin.includes('goldenwheelskmr.com');
     const isLocal = origin.includes('localhost');
-    
+
     if (isVercel || isCustomDomain || isLocal || process.env.NODE_ENV === 'development') {
       callback(null, true);
     } else {

@@ -2,6 +2,7 @@ const express = require('express');
 const {
   getGallery,
   addGalleryItem,
+  updateGalleryItem,
   deleteGalleryItem
 } = require('../controllers/galleryController');
 const { protect, authorize } = require('../middleware/auth');
@@ -15,6 +16,7 @@ router
 
 router
   .route('/:id')
+  .put(protect, authorize('admin', 'manager'), updateGalleryItem)
   .delete(protect, authorize('admin'), deleteGalleryItem);
 
 module.exports = router;

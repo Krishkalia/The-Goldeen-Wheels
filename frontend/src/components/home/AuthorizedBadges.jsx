@@ -1,15 +1,29 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 const AuthorizedBadges = () => {
+  const navigate = useNavigate();
+
+  const handleBrandClick = (brand) => {
+    if (brand === 'Escorts Kubota') {
+      // Search by category, name, and brand to be safe
+      navigate(`/products?category=Tractors&search=${brand}&brand=${brand}`);
+    } else {
+      // Search by category and name (search query)
+      navigate(`/products?category=Tractors&search=${brand}`);
+    }
+  };
+
   return (
-    <div className="bg-surface-variant/20 py-20 border-y border-gray-100 relative overflow-hidden">
+    <div className="bg-surface-variant/20 py-10 border-y border-gray-100 relative overflow-hidden">
       <div className="container-custom relative z-10">
-        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-32">
+        <div className="flex flex-wrap justify-center items-center gap-16 md:gap-56">
           {/* Escorts Kubota */}
           <motion.div 
             whileHover={{ y: -5 }}
-            className="flex flex-col items-center gap-3 group cursor-default"
+            onClick={() => handleBrandClick('Escorts Kubota')}
+            className="flex flex-col items-center gap-3 group cursor-pointer"
           >
             <div className="h-16 flex items-center justify-center px-6 rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50">
               <img 
@@ -28,7 +42,8 @@ const AuthorizedBadges = () => {
           {/* Powertrac */}
           <motion.div 
             whileHover={{ y: -5 }}
-            className="flex flex-col items-center gap-3 group cursor-default"
+            onClick={() => handleBrandClick('Powertrac')}
+            className="flex flex-col items-center gap-3 group cursor-pointer"
           >
             <div className="h-16 flex items-center justify-center px-8 rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50">
               <span className="text-3xl font-heading font-black text-secondary-slate group-hover:text-primary-red transition-all duration-300 tracking-tighter">POWERTRAC</span>
@@ -39,7 +54,8 @@ const AuthorizedBadges = () => {
           {/* Digitrac */}
           <motion.div 
             whileHover={{ y: -5 }}
-            className="flex flex-col items-center gap-3 group cursor-default"
+            onClick={() => handleBrandClick('Digitrac')}
+            className="flex flex-col items-center gap-3 group cursor-pointer"
           >
             <div className="h-16 flex items-center justify-center px-8 rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-accent-teal/10 transition-all duration-500 border border-gray-50">
               <span className="text-3xl font-heading font-black text-secondary-slate group-hover:text-accent-teal transition-all duration-300 tracking-tighter">DIGITRAC</span>

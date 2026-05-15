@@ -11,8 +11,8 @@ import CategoryCards from '../components/home/CategoryCards';
 const Home = () => {
   return (
     <div className="overflow-hidden">
-      <HeroSlider />
       <AuthorizedBadges />
+      <HeroSlider />
       <CategoryCards />
       <FeaturedProducts />
       <StatsCounter />
