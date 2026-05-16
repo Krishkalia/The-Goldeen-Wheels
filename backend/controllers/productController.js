@@ -7,13 +7,20 @@ exports.getProducts = async (req, res, next) => {
   try {
     let query;
     const reqQuery = { ...req.query };
-    const removeFields = ['select', 'sort', 'page', 'limit'];
+    const removeFields = ['select', 'sort', 'page', 'limit', 'keyword'];
     removeFields.forEach(param => delete reqQuery[param]);
 
     let queryStr = JSON.stringify(reqQuery);
     queryStr = queryStr.replace(/\b(gt|gte|lt|lte|in)\b/g, match => `$${match}`);
 
-    query = Product.find(JSON.parse(queryStr));
+    let findQuery = JSON.parse(queryStr);
+
+    // Keyword Search
+    if (req.query.keyword) {
+      findQuery.name = { $regex: req.query.keyword, $options: 'i' };
+    }
+
+    query = Product.find(findQuery);
 
     // Select Fields
     if (req.query.select) {
@@ -31,10 +38,10 @@ exports.getProducts = async (req, res, next) => {
 
     // Pagination
     const page = parseInt(req.query.page, 10) || 1;
-    const limit = parseInt(req.query.limit, 10) || 10;
+    const limit = parseInt(req.query.limit, 10) || 100; // Increased default limit
     const startIndex = (page - 1) * limit;
     const endIndex = page * limit;
-    const total = await Product.countDocuments();
+    const total = await Product.countDocuments(findQuery);
 
     query = query.skip(startIndex).limit(limit);
 
@@ -52,6 +59,7 @@ exports.getProducts = async (req, res, next) => {
     res.status(200).json({
       success: true,
       count: products.length,
+      total,
       pagination,
       data: products
     });

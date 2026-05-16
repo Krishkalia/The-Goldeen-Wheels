@@ -25,17 +25,17 @@ const Dashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [productsRes, inquiriesRes, galleryRes, categoriesRes] = await Promise.all([
-          api.get('/products'),
-          api.get('/inquiries'),
-          api.get('/gallery'),
-          api.get('/categories')
+          api.get('/products?limit=1'),
+          api.get('/inquiries?limit=1'),
+          api.get('/gallery?limit=1'),
+          api.get('/categories?limit=1')
         ]);
 
         const dashboardStats = [
-          { label: 'Total Products', value: productsRes.data.data.length, icon: <Package />, change: '+', positive: true },
-          { label: 'New Inquiries', value: inquiriesRes.data.data.length, icon: <MessageSquare />, change: '+', positive: true },
-          { label: 'Gallery Items', value: galleryRes.data.data.length, icon: <ImageIcon />, change: '+', positive: true },
-          { label: 'Categories', value: categoriesRes.data.data.length, icon: <TrendingUp />, change: '+', positive: true },
+          { label: 'Total Products', value: productsRes.data.total || productsRes.data.count || 0, icon: <Package />, change: '+', positive: true },
+          { label: 'New Inquiries', value: inquiriesRes.data.total || inquiriesRes.data.count || 0, icon: <MessageSquare />, change: '+', positive: true },
+          { label: 'Gallery Items', value: galleryRes.data.total || galleryRes.data.count || 0, icon: <ImageIcon />, change: '+', positive: true },
+          { label: 'Categories', value: categoriesRes.data.total || categoriesRes.data.count || 0, icon: <TrendingUp />, change: '+', positive: true },
         ];
 
         setData({

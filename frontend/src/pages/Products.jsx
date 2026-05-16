@@ -48,7 +48,7 @@ const Products = () => {
     const fetchData = async () => {
       try {
         const [prodRes, catRes] = await Promise.all([
-          api.get('/products'),
+          api.get('/products?limit=1000'),
           api.get('/categories')
         ]);
         setProducts((prodRes.data.data || []).filter(p => p.status === 'Active'));

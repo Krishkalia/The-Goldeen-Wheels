@@ -24,6 +24,14 @@ const AdminProducts = () => {
   const [loading, setLoading] = useState(true);
   const [categories, setCategories] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
+  
+  // Pagination & Filtering
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalProducts, setTotalProducts] = useState(0);
+  const [itemsPerPage] = useState(10);
+  const [filterCategory, setFilterCategory] = useState('All');
+  const [filterStatus, setFilterStatus] = useState('All');
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [formData, setFormData] = useState({
@@ -46,8 +54,14 @@ const AdminProducts = () => {
   const fetchProducts = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/products');
+      let url = `/products?page=${currentPage}&limit=${itemsPerPage}`;
+      if (searchTerm) url += `&keyword=${searchTerm}`;
+      if (filterCategory !== 'All') url += `&category=${filterCategory}`;
+      if (filterStatus !== 'All') url += `&status=${filterStatus}`;
+
+      const res = await api.get(url);
       setProducts(res.data.data || []);
+      setTotalProducts(res.data.total || 0);
       
       const catRes = await api.get('/categories');
       setCategories(catRes.data.data || []);
@@ -60,7 +74,14 @@ const AdminProducts = () => {
 
   useEffect(() => {
     fetchProducts();
-  }, []);
+  }, [currentPage, filterCategory, filterStatus]);
+
+  // Handle Search with debounce or manual trigger
+  const handleSearch = (e) => {
+    e.preventDefault();
+    setCurrentPage(1);
+    fetchProducts();
+  };
 
   const handleImageUpload = async (e) => {
     const files = Array.from(e.target.files);
@@ -237,10 +258,7 @@ const AdminProducts = () => {
     setIsModalOpen(true);
   };
 
-  const filteredProducts = products.filter(p => 
-    p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    p.category.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const totalPages = Math.ceil(totalProducts / itemsPerPage);
 
   if (loading) return <LoadingSpinner />;
 
@@ -248,7 +266,7 @@ const AdminProducts = () => {
     <div className="space-y-4 md:space-y-8">
       {/* Header Actions */}
       <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
-        <div className="relative w-full lg:w-96">
+        <form onSubmit={handleSearch} className="relative w-full lg:w-96">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
             <Search size={18} />
           </div>
@@ -259,15 +277,33 @@ const AdminProducts = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-        </div>
-        <div className="flex flex-row gap-3">
-          <button className="flex-1 lg:flex-none bg-white border border-gray-100 px-4 md:px-6 py-3 rounded-xl font-bold text-secondary-slate hover:bg-gray-50 flex items-center justify-center gap-2 shadow-sm text-sm">
-            <Filter size={18} />
-            <span className="hidden sm:inline">Filters</span>
-          </button>
+        </form>
+        
+        <div className="flex flex-wrap lg:flex-nowrap gap-3">
+          <select 
+            value={filterCategory}
+            onChange={(e) => {setFilterCategory(e.target.value); setCurrentPage(1);}}
+            className="bg-white border border-gray-100 px-4 py-3 rounded-xl font-bold text-secondary-slate outline-none shadow-sm text-sm"
+          >
+            <option value="All">All Categories</option>
+            {categories.map(cat => (
+              <option key={cat._id} value={cat.name}>{cat.name}</option>
+            ))}
+          </select>
+
+          <select 
+            value={filterStatus}
+            onChange={(e) => {setFilterStatus(e.target.value); setCurrentPage(1);}}
+            className="bg-white border border-gray-100 px-4 py-3 rounded-xl font-bold text-secondary-slate outline-none shadow-sm text-sm"
+          >
+            <option value="All">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="flex-[2] lg:flex-none bg-primary-red text-white px-4 md:px-6 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 text-sm"
+            className="flex-grow lg:flex-none bg-primary-red text-white px-4 md:px-6 py-3 rounded-xl font-bold hover:bg-opacity-90 flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 text-sm"
           >
             <Plus size={18} />
             <span>Add Product</span>
@@ -290,7 +326,7 @@ const AdminProducts = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {filteredProducts.map((product) => (
+              {products.map((product) => (
                 <tr key={product._id} className="hover:bg-gray-50/50 transition-colors">
                   <td className="px-4 md:px-8 py-5">
                     <div className="flex items-center gap-3 md:gap-4">
@@ -333,19 +369,19 @@ const AdminProducts = () => {
                         onClick={() => handleToggleStatus(product)}
                         className="p-1.5 md:p-2 text-gray-400 hover:text-accent-teal transition-colors"
                       >
-                        <Eye size={16} md:size={18} />
+                        <Eye size={16} />
                       </button>
                       <button 
                         onClick={() => openEditModal(product)}
                         className="p-1.5 md:p-2 text-gray-400 hover:text-primary-red transition-colors"
                       >
-                        <Edit2 size={16} md:size={18} />
+                        <Edit2 size={16} />
                       </button>
                       <button 
                         onClick={() => handleDelete(product._id)}
                         className="p-1.5 md:p-2 text-gray-400 hover:text-red-500 transition-colors"
                       >
-                        <Trash2 size={16} md:size={18} />
+                        <Trash2 size={16} />
                       </button>
                     </div>
                   </td>
@@ -353,14 +389,37 @@ const AdminProducts = () => {
               ))}
             </tbody>
           </table>
+          {products.length === 0 && (
+            <div className="py-20 text-center text-gray-400 font-bold uppercase tracking-widest text-xs">
+              No products found
+            </div>
+          )}
         </div>
 
         {/* Pagination */}
         <div className="p-4 md:p-8 border-t border-gray-50 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest order-2 sm:order-1 text-center">Page 1 of 5</p>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest order-2 sm:order-1 text-center">
+            Page {currentPage} of {totalPages || 1} ({totalProducts} total)
+          </p>
           <div className="flex gap-2 order-1 sm:order-2 w-full sm:w-auto">
-            <button className="flex-1 sm:flex-none px-4 py-2 bg-gray-100 text-gray-400 rounded-lg text-[10px] font-bold uppercase tracking-widest cursor-not-allowed">Prev</button>
-            <button className="flex-1 sm:flex-none px-4 py-2 bg-white border border-gray-100 text-secondary-slate rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-gray-50">Next</button>
+            <button 
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage(prev => prev - 1)}
+              className={`flex-1 sm:flex-none px-6 py-2 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${
+                currentPage === 1 ? 'bg-gray-50 text-gray-300 cursor-not-allowed' : 'bg-white border border-gray-100 text-secondary-slate hover:bg-gray-50'
+              }`}
+            >
+              Prev
+            </button>
+            <button 
+              disabled={currentPage === totalPages || totalPages === 0}
+              onClick={() => setCurrentPage(prev => prev + 1)}
+              className={`flex-1 sm:flex-none px-6 py-2 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${
+                currentPage === totalPages || totalPages === 0 ? 'bg-gray-50 text-gray-300 cursor-not-allowed' : 'bg-white border border-gray-100 text-secondary-slate hover:bg-gray-50'
+              }`}
+            >
+              Next
+            </button>
           </div>
         </div>
       </div>
