@@ -14,9 +14,8 @@ const FeaturedProducts = () => {
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const res = await api.get('/products');
-        // Take first 3 for featured
-        setProducts((res.data.data || []).filter(p => p.status === 'Active').slice(0, 3));
+        const res = await api.get('/products?isFeatured=true&limit=6');
+        setProducts((res.data.data || []).filter(p => p.status === 'Active'));
       } catch (err) {
         console.error("Error fetching featured products:", err);
       } finally {

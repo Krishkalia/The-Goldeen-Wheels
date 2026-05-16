@@ -42,6 +42,7 @@ const AdminProducts = () => {
     price: '',
     stock: 0,
     status: 'Active',
+    isFeatured: false,
     images: [],
     features: [],
     adminReviews: [],
@@ -200,6 +201,18 @@ const AdminProducts = () => {
     }
   };
 
+  const handleToggleFeatured = async (product) => {
+    try {
+      const newFeatured = !product.isFeatured;
+      await api.put(`/products/${product._id}`, { isFeatured: newFeatured });
+      fetchProducts();
+      toast.success(newFeatured ? 'Product added to featured list' : 'Product removed from featured list');
+    } catch (err) {
+      console.error("Error updating featured status:", err);
+      toast.error('Failed to update featured status');
+    }
+  };
+
   const resetForm = () => {
     setFormData({
       name: '',
@@ -209,6 +222,7 @@ const AdminProducts = () => {
       price: '',
       stock: 0,
       status: 'Active',
+      isFeatured: false,
       images: [],
       features: [],
       adminReviews: [],
@@ -250,6 +264,7 @@ const AdminProducts = () => {
       price: product.price,
       stock: product.stock || 0,
       status: product.status || 'Active',
+      isFeatured: product.isFeatured || false,
       images: product.images || [],
       features: product.features || [],
       adminReviews: product.adminReviews || [],
@@ -321,6 +336,7 @@ const AdminProducts = () => {
                 <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Category</th>
                 <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Price</th>
                 <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Stock</th>
+                <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-center">Featured</th>
                 <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400">Status</th>
                 <th className="px-4 md:px-8 py-5 text-[10px] font-bold uppercase tracking-widest text-gray-400 text-right">Actions</th>
               </tr>
@@ -352,6 +368,16 @@ const AdminProducts = () => {
                     <span className={`text-xs md:text-sm font-bold ${product.stock < 10 ? 'text-red-500' : 'text-gray-500'}`}>
                       {product.stock} units
                     </span>
+                  </td>
+                  <td className="px-4 md:px-8 py-5 text-center">
+                    <button 
+                      onClick={() => handleToggleFeatured(product)}
+                      className={`p-2 rounded-lg transition-all ${
+                        product.isFeatured ? 'text-amber-500 bg-amber-50' : 'text-gray-300 hover:text-gray-400 bg-gray-50'
+                      }`}
+                    >
+                      <Check size={18} className={product.isFeatured ? 'fill-amber-500' : ''} />
+                    </button>
                   </td>
                   <td className="px-4 md:px-8 py-5">
                     <button 
@@ -520,6 +546,20 @@ const AdminProducts = () => {
                         <option value="Active">Active</option>
                         <option value="Inactive">Inactive</option>
                       </select>
+                    </div>
+                    <div className="space-y-2 flex items-center pt-6">
+                      <label className="flex items-center gap-3 cursor-pointer group">
+                        <div className={`w-10 h-6 rounded-full relative transition-all ${formData.isFeatured ? 'bg-amber-400' : 'bg-gray-200'}`}>
+                          <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${formData.isFeatured ? 'left-5' : 'left-1'}`} />
+                        </div>
+                        <input 
+                          type="checkbox" 
+                          className="hidden"
+                          checked={formData.isFeatured}
+                          onChange={(e) => setFormData({...formData, isFeatured: e.target.checked})}
+                        />
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 group-hover:text-secondary-slate transition-colors">Mark as Featured Product</span>
+                      </label>
                     </div>
                   </div>
 
