@@ -193,7 +193,7 @@ const Contact = () => {
                           Bypass Road,<br className="hidden sm:block" />
                           Sopore, Baramulla
                         </p>
-                        <p className="text-gray-400 text-[8px] sm:text-xs font-bold mb-3">Zahoor Ahmad Ganie</p>
+                        <p className="text-gray-400 text-[8px] sm:text-xs font-bold mb-3">Prince Tasweer</p>
                         <a href="tel:+917006108083" className="flex items-center gap-2 text-accent-teal font-bold text-[10px] sm:text-sm whitespace-nowrap">
                           <Phone size={12} />
                           70061 08083
