@@ -69,16 +69,27 @@ const About = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl bg-gray-100">
-                <img 
-                  src="/photos/tractor.avif" 
-                  className="w-full h-full object-cover"
-                  alt="Our Showroom"
-                  decoding="async"
-                  loading="lazy"
-                />
+              <div className="relative flex flex-col pb-8">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-xl bg-gray-100 w-[85%] relative z-0">
+                  <img 
+                    src="/photos/team.jpg" 
+                    className="w-full h-full object-cover object-center"
+                    alt="Our Team"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-2xl bg-gray-100 w-[85%] ml-auto -mt-24 border-8 border-white relative z-10">
+                  <img 
+                    src="/photos/team2.jpg" 
+                    className="w-full h-full object-cover object-center"
+                    alt="Our Team 2"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </div>
               </div>
-              <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-xl shadow-xl border border-gray-100 hidden md:block">
+              <div className="absolute -bottom-4 -left-4 md:-bottom-8 md:-left-8 bg-white p-6 rounded-xl shadow-xl border border-gray-100 hidden sm:block z-20">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-primary-red rounded-full flex items-center justify-center text-white">
                     <Award size={24} />
