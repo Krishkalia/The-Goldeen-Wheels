@@ -5,9 +5,10 @@ import { useNavigate } from 'react-router-dom';
 const AuthorizedBadges = ({ isHero = false }) => {
   const navigate = useNavigate();
 
-  const handleBrandClick = (brand) => {
-    // Search by category and name (search query)
-    navigate(`/products?category=Tractors&search=${brand}`);
+  const handleBrandClick = (brand, category = 'Tractors', doSearch = true) => {
+    // Search by category and name (search query) if doSearch is true
+    const searchParam = doSearch ? `&search=${encodeURIComponent(brand)}` : '';
+    navigate(`/products?category=${encodeURIComponent(category)}${searchParam}`);
     
     // Smooth scroll to the products area if we're on or heading to the products page
     setTimeout(() => {
@@ -48,7 +49,7 @@ const AuthorizedBadges = ({ isHero = false }) => {
       {/* Greaves 3 Wheeler */}
       <motion.div 
         whileHover={{ y: -5 }}
-        onClick={() => handleBrandClick('Greaves')}
+        onClick={() => handleBrandClick('Greaves', 'Greaves 3 Wheeler', false)}
         className="flex flex-col items-center gap-1 sm:gap-3 group cursor-pointer"
       >
         <div className="h-12 sm:h-16 flex items-center justify-center px-1 sm:px-8 rounded-lg sm:rounded-2xl bg-white shadow-sm group-hover:shadow-2xl group-hover:shadow-primary-red/10 transition-all duration-500 border border-gray-50 w-full">

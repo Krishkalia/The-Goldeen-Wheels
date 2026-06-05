@@ -40,8 +40,8 @@ const Products = () => {
     const searchQuery = searchParams.get('search');
     
     if (category) setActiveSection(category);
-    if (brand) setSubCategoryFilter(brand);
-    if (searchQuery) setSearch(searchQuery);
+    setSubCategoryFilter(brand || 'All');
+    setSearch(searchQuery || '');
   }, [searchParams]);
 
   useEffect(() => {
@@ -65,11 +65,11 @@ const Products = () => {
   const filteredProducts = products.filter(product => {
     // If activeSection is "Tractors", also match if category is "Escorts Kubota" or similar
     const matchesSection = !activeSection || 
-      product.category === activeSection || 
-      (activeSection === 'Tractors' && (product.category?.toLowerCase().includes('tractor') || product.category?.toLowerCase().includes('escort')));
+      (product.category && product.category.toLowerCase() === activeSection.toLowerCase()) || 
+      (activeSection.toLowerCase() === 'tractors' && (product.category?.toLowerCase().includes('tractor') || product.category?.toLowerCase().includes('escort')));
     
-    const matchesSearch = product.name.toLowerCase().includes(search.toLowerCase()) || 
-                          product.subcategory?.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = !search || product.name.toLowerCase().includes(search.toLowerCase()) || 
+                          (product.subcategory && product.subcategory.toLowerCase().includes(search.toLowerCase()));
                           
     const matchesSubCategory = subCategoryFilter === 'All' || 
       (product.subcategory && product.subcategory.toLowerCase().includes(subCategoryFilter.toLowerCase())) ||
@@ -81,7 +81,7 @@ const Products = () => {
   // Dynamically extract subcategories for the active section
   const subCategories = activeSection 
     ? [...new Set(products
-        .filter(p => p.category === activeSection && p.subcategory)
+        .filter(p => p.category && p.category.toLowerCase() === activeSection.toLowerCase() && p.subcategory)
         .map(p => p.subcategory))]
     : [];
 
