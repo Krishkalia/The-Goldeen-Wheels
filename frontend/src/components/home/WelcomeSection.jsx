@@ -44,48 +44,48 @@ const WelcomeSection = () => {
           </div>
 
           {/* Right Collage */}
-          <div className="lg:w-1/2 relative h-[400px] md:h-[600px] w-full">
-            {/* Main Image */}
+          <div className="lg:w-1/2 relative h-[440px] sm:h-[520px] md:h-[600px] w-full">
+            {/* Main Image - Golden Wheels Family Welcome */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.85 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="absolute right-0 top-0 w-3/4 h-[90%] rounded-[3rem] overflow-hidden shadow-2xl z-10 border-8 border-white"
+              transition={{ duration: 0.9 }}
+              className="absolute right-0 top-0 w-[72%] aspect-[935/1024] rounded-[2.5rem] overflow-hidden shadow-2xl z-10 border-[6px] md:border-8 border-white bg-white hover:z-40 transition-all duration-300"
             >
               <img 
-                src="/photos/hero4.jpg" 
-                alt="Tractor Main" 
+                src="/photos/welcome-family.jpg" 
+                alt="Welcome to The Golden Wheels Family and Escorts Kubota Limited" 
                 className="w-full h-full object-cover"
               />
             </motion.div>
 
-            {/* Small Image 1 */}
+            {/* Featured Wide Image - Digitrac All Black Series */}
             <motion.div 
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="absolute left-0 bottom-10 w-1/2 h-1/2 rounded-[2.5rem] overflow-hidden shadow-2xl z-20 border-8 border-white"
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="absolute left-0 bottom-4 w-[66%] aspect-[1024/613] rounded-[2rem] overflow-hidden shadow-2xl z-20 border-[6px] md:border-8 border-white bg-black hover:z-40 transition-all duration-300"
+            >
+              <img 
+                src="/photos/digitrac-black.jpg" 
+                alt="Digitrac Tashan Ka Boss All Black Series" 
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
+            {/* Small Accent Image */}
+            <motion.div 
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.55 }}
+              className="absolute right-2 bottom-0 w-[36%] aspect-[4/3] rounded-[1.75rem] overflow-hidden shadow-2xl z-30 border-[6px] md:border-8 border-white bg-white hover:z-40 transition-all duration-300"
             >
               <img 
                 src="/photos/hero1.jpg" 
-                alt="Tractor Small 1" 
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-
-            {/* Small Image 2 */}
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="absolute right-1/4 top-1/2 w-2/5 h-2/5 rounded-[2rem] overflow-hidden shadow-2xl z-30 border-8 border-white"
-            >
-              <img 
-                src="/photos/hero2.jpg" 
-                alt="Tractor Small 2" 
+                alt="Happy Farmers with Powertrac" 
                 className="w-full h-full object-cover"
               />
             </motion.div>
