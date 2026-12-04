@@ -37,9 +37,18 @@ const slides = [
     title: "North Kashmir's Finest Showroom",
     subtitle: "Visit Us Today",
     description: "Come visit our state-of-the-art showroom in Handwara and explore the latest in agricultural technology.",
-    image: "/photos/hero4.jpg",
+    image: "/photos/hero-showroom.jpg",
     cta: "Get Directions",
     link: "https://www.google.com/maps/dir/?api=1&destination=The+Golden+Wheels+Handwara"
+  },
+  {
+    id: 5,
+    title: "Built for Every Field & Farmer",
+    subtitle: "Welcome to The Golden Wheels Family",
+    description: "Discover our complete lineup of Powertrac and Digitrac tractors engineered for superior mileage, unmatched power, and dependable after-sales support.",
+    image: "/photos/hero-family-fleet.jpg",
+    cta: "Explore Tractors",
+    link: "/products"
   }
 ];
 

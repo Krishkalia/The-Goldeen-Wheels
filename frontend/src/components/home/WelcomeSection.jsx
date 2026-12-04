@@ -44,14 +44,14 @@ const WelcomeSection = () => {
           </div>
 
           {/* Right Collage */}
-          <div className="lg:w-1/2 relative h-[440px] sm:h-[520px] md:h-[600px] w-full">
+          <div className="lg:w-1/2 relative w-full max-w-[440px] mx-auto lg:max-w-none aspect-[5/6] md:aspect-auto md:h-[580px] lg:h-[600px]">
             {/* Main Image - Golden Wheels Family Welcome */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.85 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.9 }}
-              className="absolute right-0 top-0 w-[72%] aspect-[935/1024] rounded-[2.5rem] overflow-hidden shadow-2xl z-10 border-[6px] md:border-8 border-white bg-white hover:z-40 transition-all duration-300"
+              transition={{ duration: 0.85 }}
+              className="absolute left-[8%] md:left-auto md:right-0 top-0 w-[84%] md:w-[72%] aspect-[935/1024] rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-xl md:shadow-2xl z-10 border-4 md:border-8 border-white bg-white hover:z-40 transition-all duration-300"
             >
               <img 
                 src="/photos/welcome-family.jpg" 
@@ -60,28 +60,13 @@ const WelcomeSection = () => {
               />
             </motion.div>
 
-            {/* Featured Wide Image - Digitrac All Black Series */}
-            <motion.div 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.35 }}
-              className="absolute left-0 bottom-4 w-[66%] aspect-[1024/613] rounded-[2rem] overflow-hidden shadow-2xl z-20 border-[6px] md:border-8 border-white bg-black hover:z-40 transition-all duration-300"
-            >
-              <img 
-                src="/photos/digitrac-black.jpg" 
-                alt="Digitrac Tashan Ka Boss All Black Series" 
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-
             {/* Small Accent Image */}
             <motion.div 
-              initial={{ opacity: 0, x: 40 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.55 }}
-              className="absolute right-2 bottom-0 w-[36%] aspect-[4/3] rounded-[1.75rem] overflow-hidden shadow-2xl z-30 border-[6px] md:border-8 border-white bg-white hover:z-40 transition-all duration-300"
+              transition={{ duration: 0.8, delay: 0.45 }}
+              className="absolute right-0 md:right-2 bottom-3 md:bottom-0 w-[40%] md:w-[36%] aspect-[4/3] rounded-2xl md:rounded-[1.75rem] overflow-hidden shadow-xl md:shadow-2xl z-20 border-4 md:border-8 border-white bg-white hover:z-40 transition-all duration-300"
             >
               <img 
                 src="/photos/hero1.jpg" 
@@ -90,8 +75,23 @@ const WelcomeSection = () => {
               />
             </motion.div>
 
+            {/* Featured Wide Image - Digitrac All Black Series */}
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="absolute left-0 bottom-0 md:bottom-4 w-[72%] md:w-[66%] aspect-[1024/613] rounded-2xl md:rounded-[2rem] overflow-hidden shadow-2xl z-30 border-4 md:border-8 border-white bg-black hover:z-40 transition-all duration-300"
+            >
+              <img 
+                src="/photos/digitrac-black.jpg" 
+                alt="Digitrac Tashan Ka Boss All Black Series" 
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
             {/* Background Decoration */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#2e5a27]/5 rounded-full blur-3xl -z-10"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-[#2e5a27]/10 rounded-full blur-3xl -z-10"></div>
           </div>
 
         </div>
